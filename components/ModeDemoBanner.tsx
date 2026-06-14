@@ -7,7 +7,7 @@ export function ModeDemoBanner() {
 
   return (
     <div className="bg-amber-400 px-2 py-1 text-center text-sm font-medium text-amber-950">
-      <span aria-hidden="true">Modo demo · </span>
+      <span aria-hidden="true">{t.modoDemoLabel} · </span>
       {t.modoDemoBanner}
     </div>
   );

@@ -8,8 +8,8 @@ import { rutaClinica } from '@/data/ruta-clinica';
 type EstadoTablero = 'en-tratamiento' | 'riesgo-demora' | 'en-proceso';
 
 const tiempoEnPaso: Record<string, string> = {
-  'ana-referida': '6 días',
-  'rosa-tratamiento': '14 días',
+  'ana-torres': '6 días',
+  'maria-quispe': '14 días',
   'juana-radioterapia': '8 sesiones',
   'lucia-cuidadora': '112 días acumulados',
 };
@@ -46,6 +46,14 @@ export default function TableroPage() {
       </header>
 
       <main className="pt-24 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+        <button
+          className="mb-4 min-h-[44px] text-sm font-medium text-primary transition-colors hover:text-secondary active:scale-[0.98]"
+          onClick={() => router.push('/login-institucional')}
+          type="button"
+        >
+          ← Volver al acceso institucional
+        </button>
+
         <section className="mb-stack-lg">
           <h1 className="font-display-lg text-display-lg text-primary mb-1">Tablero Institucional</h1>
           <p className="font-body-md text-body-md text-on-surface-variant">Vista para médicos y personal administrativo</p>
@@ -103,7 +111,7 @@ export default function TableroPage() {
           </div>
         </section>
 
-        <section className="space-y-4">
+        <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {pacientes.map((paciente) => {
             const paso = rutaClinica.find((item) => item.id === paciente.pasoActualId);
             const estado = paciente.id === 'lucia-cuidadora' ? 'riesgo-demora' : calcularEstado(paciente);
@@ -132,7 +140,7 @@ export default function TableroPage() {
             return (
               <div key={paciente.id} className="bg-white rounded-xl shadow-[0px_4px_20px_rgba(2,62,115,0.08)] border border-outline-variant/30 overflow-hidden group">
                 <div className="p-5">
-                  <div className="flex items-start justify-between mb-4">
+                  <div className="flex flex-col gap-4 mb-4 md:flex-row md:items-start md:justify-between">
                     <div className="flex items-center gap-4">
                       <div className="relative">
                         <div className="w-14 h-14 rounded-full bg-primary/10 border-2 border-primary/20 flex items-center justify-center font-display-lg text-primary text-xl uppercase">
@@ -178,7 +186,7 @@ export default function TableroPage() {
                 </div>
                 <button 
                   onClick={() => router.push(`/ruta/${paciente.id}`)}
-                  className={`w-full ${estado === 'riesgo-demora' ? 'bg-secondary hover:bg-secondary/90' : 'bg-primary hover:bg-primary/95'} text-white font-bold py-3 flex items-center justify-center gap-2 transition-all active:scale-[0.99]`}
+                  className={`min-h-[44px] w-full ${estado === 'riesgo-demora' ? 'bg-secondary hover:bg-secondary/90' : 'bg-primary hover:bg-primary/95'} text-white font-bold py-3 flex items-center justify-center gap-2 transition-all active:scale-[0.99]`}
                 >
                   Ver ruta
                   <span className="material-symbols-outlined text-[20px]">open_in_new</span>

@@ -1,84 +1,109 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { Header } from '@/components/Header';
 import { pacientes } from '@/data/pacientes';
 import { useI18n } from '@/lib/i18n';
 
 export default function HomePage() {
+  const [dni, setDni] = useState('');
+  const [error, setError] = useState('');
   const router = useRouter();
   const t = useI18n();
 
+  function irARutaPorDni(valorDni: string) {
+    const paciente = pacientes.find((item) => item.dni === valorDni.trim());
+    if (paciente) {
+      router.push(`/ruta/${paciente.id}`);
+      return;
+    }
+    setError('DNI no encontrado. Verifica el número.');
+  }
+
+  function seleccionarPaciente(dniPaciente: string, pacienteId: string) {
+    setDni(dniPaciente);
+    setError('');
+    router.push(`/ruta/${pacienteId}`);
+  }
+
   return (
     <>
-      <header className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface/80 backdrop-blur-md shadow-sm">
-        <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-2xl">healing</span>
-          <h1 className="font-headline-lg-mobile text-headline-lg-mobile font-extrabold text-primary tracking-tight">RutalREN</h1>
-        </div>
-        <div className="flex items-center gap-4">
-          <button className="px-3 py-1 rounded-full bg-secondary text-on-secondary font-label-lg text-label-lg transition-all active:scale-95">ES</button>
-          <button className="px-3 py-1 rounded-full text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container transition-all">QU</button>
-          <span className="material-symbols-outlined text-on-surface-variant text-2xl cursor-pointer">account_circle</span>
-        </div>
-      </header>
+      <Header />
 
-      <main className="pt-24 pb-12 px-margin-mobile max-w-lg mx-auto flex flex-col gap-stack-lg">
-        <section className="bg-white rounded-[32px] p-8 tonal-elevation flex flex-col items-center text-center">
-          <div className="w-24 h-24 bg-secondary-container rounded-[24px] flex items-center justify-center mb-6 shadow-inner overflow-hidden relative">
-            <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
-            <span className="material-symbols-outlined text-secondary text-5xl relative z-10" style={{ fontVariationSettings: "'FILL' 1" }}>healing</span>
-          </div>
-          <h2 className="font-display-lg text-display-lg text-primary mb-3">RutalREN</h2>
-          <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-            {t.inicioDescripcion}
-          </p>
-        </section>
+      <main className="px-4 py-8 md:px-margin-desktop">
+        <div className="mx-auto flex max-w-2xl flex-col gap-6">
+          <section className="flex flex-col items-center text-center">
+            <div className="relative mb-5 hidden h-24 w-24 items-center justify-center overflow-hidden rounded-[24px] bg-secondary-container shadow-inner md:flex">
+              <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent" />
+              <span className="material-symbols-outlined relative z-10 text-5xl text-secondary" style={{ fontVariationSettings: "'FILL' 1" }}>
+                healing
+              </span>
+            </div>
+            <h1 className="mb-3 text-4xl font-extrabold text-primary md:text-5xl">{t.appName}</h1>
+            <p className="text-base leading-relaxed text-on-surface-variant md:text-lg">{t.inicioDescripcion}</p>
+          </section>
 
-        <section className="bg-white rounded-[24px] p-6 tonal-elevation border border-secondary-fixed/20">
-          <div className="flex items-center gap-2 mb-4">
-            <span className="material-symbols-outlined text-secondary-fixed-dim">lightbulb</span>
-            <h3 className="font-headline-md text-headline-md text-on-surface">
-              Modo demo <span className="font-normal text-on-surface-variant">— Prueba con los siguientes pacientes:</span>
-            </h3>
-          </div>
-          <div className="space-y-0 bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/30">
-            {pacientes.map((paciente) => (
-              <div
-                key={paciente.id}
-                className="patient-row group flex items-center justify-between p-4 border-b border-outline-variant/10 hover:bg-white transition-colors cursor-pointer"
-                onClick={() => {
-                  router.push(`/ruta/${paciente.id}`);
-                }}
-              >
-                <div className="flex flex-col">
-                  <span className="font-label-sm text-label-sm text-outline uppercase tracking-wider">DNI: {paciente.dni}</span>
-                  <span className="font-body-md text-body-md font-semibold text-primary">{paciente.nombre}</span>
-                </div>
-                <span className="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward_ios</span>
-              </div>
-            ))}
-          </div>
-        </section>
+          <section className="rounded-2xl border border-secondary-fixed/20 bg-white p-4 tonal-elevation md:p-6">
+            <div className="mb-4 flex items-start gap-2">
+              <span className="material-symbols-outlined text-secondary-fixed-dim">lightbulb</span>
+              <h2 className="text-lg font-bold text-on-surface">
+                {t.modoDemoTitulo} <span className="font-normal text-on-surface-variant">{t.modoDemoPacientes}</span>
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {pacientes.map((paciente) => (
+                <button
+                  key={paciente.id}
+                  className="group flex min-h-[72px] w-full items-center justify-between rounded-xl border border-outline-variant/30 bg-surface-container-low p-4 text-left transition-colors hover:bg-white active:scale-[0.99]"
+                  onClick={() => seleccionarPaciente(paciente.dni, paciente.id)}
+                  type="button"
+                >
+                  <span className="flex flex-col">
+                    <span className="font-label-sm text-label-sm uppercase tracking-wider text-outline">DNI: {paciente.dni}</span>
+                    <span className="font-body-md text-body-md font-semibold text-primary">{paciente.nombre}</span>
+                  </span>
+                  <span className="material-symbols-outlined text-outline-variant transition-opacity group-hover:opacity-100">arrow_forward_ios</span>
+                </button>
+              ))}
+            </div>
+          </section>
 
-        <div className="flex flex-col gap-4 mt-4">
-          <button 
-            onClick={() => router.push('/login')}
-            className="w-full h-16 bg-primary-container hover:bg-primary-container/90 text-white rounded-full flex items-center justify-center gap-3 font-headline-md text-headline-md tonal-elevation transition-all active:scale-[0.98]"
-          >
-            <span>{t.ingresarManual}</span>
-            <span className="material-symbols-outlined">arrow_forward</span>
-          </button>
-          <button 
-            onClick={() => router.push('/tablero')}
-            className="w-full h-16 border-2 border-secondary hover:bg-secondary/5 text-secondary rounded-full flex items-center justify-center gap-3 font-headline-md text-headline-md transition-all active:scale-[0.98]"
-          >
-            <span>{t.irTablero}</span>
-            <span className="material-symbols-outlined">grid_view</span>
-          </button>
-        </div>
+          <div className="h-px bg-outline-variant/40" />
 
-        <div className="mt-8 flex justify-center opacity-20 pointer-events-none">
-          <img alt="Healthcare Pattern" className="w-48 grayscale mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLYBoVx6V5hywLIvin13W3jSilEQ53UVlKS9MT7j4sIHJfzvjhveSSgrEFKVQS_5tyQnUerZ66RXeOr57boE5bIOwbGuNrmtKDqYGLkfe8MCKFIQPwODYcdmZYIavD5_o0AYFTO7jibz_HwZKhUkt-zD_sO2m6hJ_Hj_pZ92mvOkkP-r71R4GictStRpm6v7l_J501yAXGwoABUkxx7rVtQNNWbb78XZU5fx779y6FTgSwUIno33aIWJg3LrnSLe9jfuOw-dNyiiPg"/>
+          <section className="flex flex-col gap-3">
+            <label className="text-base font-semibold text-on-surface-variant" htmlFor="dni">
+              {t.loginTitulo}
+            </label>
+            <input
+              className="min-h-[44px] w-full rounded-xl border border-outline-variant bg-white px-4 py-3 text-base text-on-surface outline-none transition-all focus:border-secondary focus:ring-2 focus:ring-secondary/20"
+              id="dni"
+              inputMode="numeric"
+              maxLength={8}
+              onChange={(event) => {
+                setDni(event.target.value.replace(/\D/g, '').slice(0, 8));
+                setError('');
+              }}
+              pattern="[0-9]*"
+              placeholder={t.loginPlaceholder}
+              type="tel"
+              value={dni}
+            />
+            <button
+              className="flex min-h-[44px] w-full items-center justify-center gap-3 rounded-xl bg-primary-container px-4 py-3 text-base font-bold text-white tonal-elevation transition-all hover:bg-primary-container/90 active:scale-[0.98]"
+              onClick={() => irARutaPorDni(dni)}
+              type="button"
+            >
+              <span>{t.loginBoton}</span>
+              <span className="material-symbols-outlined">arrow_forward</span>
+            </button>
+            {error ? (
+              <p className="text-red-600 text-sm mt-2" role="status">
+                {error}
+              </p>
+            ) : null}
+          </section>
+
         </div>
       </main>
     </>

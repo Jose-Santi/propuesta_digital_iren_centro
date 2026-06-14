@@ -14,7 +14,7 @@ export function AlertaBanner({ proximaCita }: AlertaBannerProps) {
   if (!proximaCita) return null;
 
   return (
-    <section className="mb-4 rounded-xl border border-brand-celeste bg-brand-celeste/10 p-4" aria-labelledby="proxima-cita">
+    <section className="mb-4 w-full max-w-lg rounded-xl border border-brand-celeste bg-brand-celeste/10 p-4" aria-labelledby="proxima-cita">
       <div className="mb-3 flex items-start gap-3">
         <Bell aria-hidden="true" className="mt-1 h-6 w-6 shrink-0 text-brand-celeste" />
         <div>

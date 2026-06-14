@@ -22,9 +22,10 @@ export default function RutaPage({ params }: { params: { pacienteId: string } })
         <div className="flex items-center gap-4">
           <button 
             onClick={() => router.push('/')}
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container hover:bg-surface-container-high transition-colors active:scale-95 duration-150"
+            className="min-h-[44px] rounded-full bg-surface-container px-3 text-primary hover:bg-surface-container-high transition-colors active:scale-95 duration-150 flex items-center gap-2"
           >
             <span className="material-symbols-outlined text-primary">logout</span>
+            <span className="font-label-lg text-label-lg">Volver</span>
           </button>
         </div>
       </header>
@@ -33,12 +34,10 @@ export default function RutaPage({ params }: { params: { pacienteId: string } })
         <section className="mb-stack-lg animate-in fade-in slide-in-from-bottom-4 duration-700">
           <div className="bg-surface-container-lowest rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)] flex items-center gap-5 border border-outline-variant/10">
             <div className="relative">
-              <img 
-                alt="Profile" 
-                className="w-16 h-16 rounded-full object-cover border-2 border-primary-fixed" 
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA339GNmOC6JVfF2s0A4tyHmW4B2deKCJw36_-26wrdEeuv3e4bNU9acwMCxNkQMyzuGqGjqhCq8TC2PpAUnutGHBdsfjTj96QoJK2FFfjITfpBswKlaGDSEJ36uVM6zwdhaVgYoKR4_sLDrqhVz_PEhUA-uG7Vc1ABrEcsQuH6z09TDUBBmWwXXr-rE3gKyUXwwYiDWd4SwroAvQNSfLrsry1Xt0BJuXbQM2n41vOT--yKHqR4xZvMMxNzonbeoADLZt4zunQNxr5d"
-              />
-              <div className="absolute bottom-0 right-0 w-4 h-4 bg-success rounded-full border-2 border-white"></div>
+              <div className="w-16 h-16 rounded-full bg-primary-fixed border-2 border-primary-fixed flex items-center justify-center text-primary font-display-lg text-display-lg uppercase">
+                {paciente.nombre.charAt(0)}
+              </div>
+              <div className="absolute bottom-0 right-0 w-4 h-4 bg-green-600 rounded-full border-2 border-white"></div>
             </div>
             <div className="flex-1">
               <h2 className="font-headline-md text-headline-md text-primary">Ruta de {paciente.nombre}</h2>
@@ -180,24 +179,6 @@ export default function RutaPage({ params }: { params: { pacienteId: string } })
         </section>
       </main>
 
-      <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-2 pb-safe bg-surface shadow-[0px_-4px_20px_rgba(2,62,115,0.08)] rounded-t-xl border-t border-outline-variant/10">
-        <button className="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-2 transition-all">
-          <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>route</span>
-          <span className="font-label-sm text-label-sm mt-1">Route</span>
-        </button>
-        <button className="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all px-4">
-          <span className="material-symbols-outlined">history</span>
-          <span className="font-label-sm text-label-sm mt-1">History</span>
-        </button>
-        <button className="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all px-4">
-          <span className="material-symbols-outlined">medical_services</span>
-          <span className="font-label-sm text-label-sm mt-1">Care</span>
-        </button>
-        <button className="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all px-4">
-          <span className="material-symbols-outlined">person</span>
-          <span className="font-label-sm text-label-sm mt-1">Profile</span>
-        </button>
-      </nav>
     </div>
   );
 }

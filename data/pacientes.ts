@@ -22,7 +22,7 @@ export interface Paciente {
 
 export const pacientes: Paciente[] = [
   {
-    id: 'ana-referida',
+    id: 'ana-torres',
     nombre: 'Ana Torres',
     dni: '12345678',
     fechaNacimiento: '12/03/1978',
@@ -43,7 +43,7 @@ export const pacientes: Paciente[] = [
     descripcionBreve: 'Recién referida — pendiente de primera consulta especializada',
   },
   {
-    id: 'rosa-tratamiento',
+    id: 'maria-quispe',
     nombre: 'María Quispe',
     dni: '87654321',
     fechaNacimiento: '05/09/1987',
@@ -80,6 +80,7 @@ export const pacientes: Paciente[] = [
       'anatomia-patologica',
       'examenes-preoperatorios',
       'programacion-tratamiento',
+      'cirugia-oncologica',
     ],
     proximaCita: {
       fecha: '19 de junio de 2026',

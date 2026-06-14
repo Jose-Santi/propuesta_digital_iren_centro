@@ -28,7 +28,7 @@ export function TableroCard({ paciente, pasoNombre, estado, tiempoEnPaso }: Tabl
 
   return (
     <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="flex flex-row items-start gap-3">
+      <div className="flex flex-col items-start gap-3 md:flex-row">
         <UserCircle2 aria-hidden="true" className="h-10 w-10 shrink-0 text-brand-celeste" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-start justify-between gap-2">
@@ -46,11 +46,11 @@ export function TableroCard({ paciente, pasoNombre, estado, tiempoEnPaso }: Tabl
             <div>
               <dt className="font-semibold text-brand-dark">{t.tableroProximaCita}</dt>
               <dd>
-                {paciente.proximaCita ? `${paciente.proximaCita.fecha} · ${paciente.proximaCita.servicio}` : 'Sin cita programada'}
+                {paciente.proximaCita ? `${paciente.proximaCita.fecha} · ${paciente.proximaCita.servicio}` : t.sinCitaProgramada}
               </dd>
             </div>
             <div>
-              <dt className="font-semibold text-brand-dark">Tiempo en paso actual</dt>
+              <dt className="font-semibold text-brand-dark">{t.tiempoEnPasoActual}</dt>
               <dd>{tiempoEnPaso}</dd>
             </div>
           </dl>
@@ -59,7 +59,7 @@ export function TableroCard({ paciente, pasoNombre, estado, tiempoEnPaso }: Tabl
             onClick={() => router.push(`/ruta/${paciente.id}`)}
             type="button"
           >
-            Ver ruta
+            {t.verRuta}
             <ExternalLink aria-hidden="true" className="h-5 w-5" />
           </button>
         </div>

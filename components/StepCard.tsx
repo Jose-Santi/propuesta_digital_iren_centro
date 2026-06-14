@@ -51,7 +51,7 @@ export function StepCard({ paso, pacienteId, status }: StepCardProps) {
   return (
     <article
       aria-current={status === 'actual' ? 'step' : undefined}
-      className={`rounded-xl border p-4 ${classes}`}
+      className={`min-h-[72px] w-full rounded-xl border p-4 ${classes}`}
     >
       <div className="flex items-start gap-3">
         <div
@@ -73,7 +73,7 @@ export function StepCard({ paso, pacienteId, status }: StepCardProps) {
         </div>
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex flex-wrap items-center gap-2">
-            <span className="text-sm font-semibold">Paso {paso.orden}</span>
+            <span className="text-sm font-semibold">{t.pasoLabel} {paso.orden}</span>
             <span
               className={`rounded-full px-2 py-1 text-sm font-medium ${
                 status === 'actual'
@@ -100,7 +100,7 @@ export function StepCard({ paso, pacienteId, status }: StepCardProps) {
             </button>
           ) : (
             <span className="mt-3 inline-block text-sm font-medium text-slate-500">
-              Disponible cuando llegues a este paso
+              {t.disponibleCuandoLlegues}
             </span>
           )}
         </div>
