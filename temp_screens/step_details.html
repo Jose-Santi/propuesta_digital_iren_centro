@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>RutalREN - Detalle del Paso</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#d4e3ff",
+                        "error": "#ba1a1a",
+                        "primary": "#00284e",
+                        "on-tertiary-fixed-variant": "#28486f",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#ccdbf2",
+                        "tertiary-fixed": "#d3e4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#233143",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#001f24",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#d4e4fa",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#d4e4fa",
+                        "tertiary-fixed-dim": "#a9c9f6",
+                        "primary-fixed-dim": "#a4c9ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-tint": "#336097",
+                        "outline": "#737780",
+                        "on-primary-fixed-variant": "#15487d",
+                        "on-primary-fixed": "#001c39",
+                        "surface": "#f8f9ff",
+                        "inverse-on-surface": "#e9f1ff",
+                        "on-primary-container": "#80aae6",
+                        "on-surface-variant": "#42474f",
+                        "on-background": "#0d1c2d",
+                        "tertiary-container": "#1d3f65",
+                        "background": "#f8f9ff",
+                        "outline-variant": "#c2c6d1",
+                        "surface-container-low": "#eef4ff",
+                        "on-surface": "#0d1c2d",
+                        "on-tertiary-fixed": "#001c38",
+                        "inverse-primary": "#a4c9ff",
+                        "surface-container-high": "#dbe9ff",
+                        "tertiary": "#00294d",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#006973",
+                        "on-secondary-container": "#006974",
+                        "primary-container": "#023e73"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "stack-lg": "24px",
+                        "stack-md": "16px",
+                        "unit": "4px",
+                        "container-max-width": "1200px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        .bg-glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+        }
+        .step-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .step-card:active {
+            transform: scale(0.98);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface dark:bg-on-background shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="healing">healing</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed">RutalREN</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1 bg-secondary/10 rounded-full">
+<span class="text-secondary font-label-lg uppercase">ES</span>
+<span class="text-outline-variant">|</span>
+<span class="text-on-surface-variant font-label-lg">QU</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low transition-colors p-2 rounded-full cursor-pointer" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-margin-mobile max-w-container-max-width mx-auto space-y-stack-lg">
+<!-- Header Step Card (Active State) -->
+<section class="bg-surface-container-low border border-secondary/20 rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)] relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[80px]" data-icon="surgical_sterilization">domain_verification</span>
+</div>
+<div class="relative z-10">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-1">Cirugía</h1>
+<p class="font-body-md text-on-surface-variant mb-4">Centro Quirúrgico — Cirugía Ginecológica Oncológica</p>
+<span class="inline-flex items-center px-3 py-1 bg-secondary text-on-secondary rounded-full font-label-sm">
+                    Aquí estás ahora
+                </span>
+</div>
+</section>
+<!-- Informative Bento-ish Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- What is this step? -->
+<article class="bg-white rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)] step-card">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-secondary" data-icon="help">help</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">¿Qué es este paso?</h2>
+</div>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                    Es la operación que realizará el equipo de cirujanos especializados. Antes entrarás a una sala de preparación y después pasarás a recuperación.
+                </p>
+</article>
+<!-- Where to go? -->
+<article class="bg-white rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)] step-card">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-secondary" data-icon="location_on">location_on</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">¿A dónde voy?</h2>
+</div>
+<p class="font-body-md text-on-surface-variant leading-relaxed font-semibold">
+                    Centro Quirúrgico — Recepción/Admisión (Piso 2)
+                </p>
+<div class="mt-4 h-32 rounded-lg bg-surface-container overflow-hidden">
+<img alt="Mapa del hospital" class="w-full h-full object-cover grayscale opacity-50" data-alt="A clean, minimalist architectural map of a modern hospital floor plan. The map shows clearly marked hallways and reception areas in a professional clinical aesthetic. Lighting is bright and even, with soft teal accents indicating the current location to reduce anxiety for the user." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBt5V6rpyKh6cFpi9FIqqyCpaKSo0lfDZmqbJ5XHegu9bWdARfn7lZpREAGQexSyLhXNT6-gdT4qjmhR8prR8lHy9wDomQPIr7Y586BST1Y77B118qbAb-Yv7Ct61wovMoj8pO5HGCEe5PhXb1uhLTNyOMGrw3C891CBN6zOFx3eRrXPSsrCwUErgpXq1iUbndSE5LQcBNLzy8teCpOCKrd4L6TQ2rhIIe3D1zvrYA_lFQl4o01Pe6qYn7l5dIEWhnKPCBYM2vhRE_"/>
+</div>
+</article>
+<!-- What will happen? -->
+<article class="md:col-span-2 bg-white rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)] step-card">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-secondary" data-icon="event_repeat">event_repeat</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">¿Qué va a pasar?</h2>
+</div>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                    Llegarás el día indicado en ayunas. En Admisión del Centro Quirúrgico verificarán tus documentos. Pasarás a la sala de inducción anestésica, luego a la sala de operaciones y finalmente a la Unidad de Recuperación Post-Anestésica (URPA) hasta que estés estable.
+                </p>
+</article>
+<!-- Checklist -->
+<article class="md:col-span-2 bg-white rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)] step-card">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="assignment">assignment</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">¿Qué debo llevar?</h2>
+</div>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface-variant">DNI original</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface-variant">Orden de hospitalización</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface-variant">Consentimiento informado firmado</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface-variant">Resultados de riesgo cardiovascular, anestesiológico y neurológico</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface-variant">Receta de medicamentos indicados</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface-variant">Ayunas desde la noche anterior (mínimo 8 horas)</span>
+</li>
+</ul>
+</article>
+<!-- Estimated Time -->
+<article class="bg-white rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)] step-card border-l-4 border-primary">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary" data-icon="schedule">schedule</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Tiempo estimado</h2>
+</div>
+<p class="font-body-md text-on-surface-variant">
+                    Hospitalización: <span class="font-semibold text-primary">2 a 5 días</span> dependiendo del tipo de cirugía
+                </p>
+</article>
+<!-- Advice Box -->
+<article class="bg-[#FFF8E1] rounded-xl p-6 shadow-sm border border-yellow-200">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-yellow-700" data-icon="lightbulb" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<h2 class="font-headline-md text-headline-md text-yellow-900">Consejo</h2>
+</div>
+<p class="font-body-md text-yellow-800 leading-relaxed italic">
+                    Llega puntual el día de la cirugía. Un familiar puede acompañarte hasta la sala de espera. Traigan ropa cómoda y artículos de higiene personal para los días de hospitalización.
+                </p>
+</article>
+</div>
+</main>
+<!-- Footer Action -->
+<div class="fixed bottom-0 left-0 w-full bg-white/80 backdrop-blur-md px-margin-mobile py-4 border-t border-outline-variant/10 z-40">
+<button class="w-full bg-primary-container text-on-primary text-body-lg font-bold py-4 rounded-xl flex justify-center items-center gap-2 active:scale-95 transition-transform">
+            Volver a mi ruta
+            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- BottomNavBar (Hidden on desktop if needed, shown here for mobile context) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-2 pb-safe bg-surface dark:bg-on-background border-t border-outline-variant/10 shadow-[0px_-4px_20px_rgba(2,62,115,0.08)] md:hidden translate-y-full opacity-0 pointer-events-none">
+<!-- Placeholder to fulfill structure, normally hidden for this task-focused screen -->
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" data-icon="route">route</span>
+<span class="font-label-sm text-label-sm">Route</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm">History</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-label-sm text-label-sm">Care</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</nav>
+<script>
+        // Micro-interactions for accessibility and feedback
+        document.querySelectorAll('.step-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.borderColor = 'var(--tw-color-secondary)';
+                setTimeout(() => {
+                    card.style.borderColor = 'transparent';
+                }, 400);
+            });
+        });
+    </script>
+</body></html>

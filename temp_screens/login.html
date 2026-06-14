@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>RutalREN - Ingresa tu DNI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#d4e3ff",
+                        "error": "#ba1a1a",
+                        "primary": "#00284e",
+                        "on-tertiary-fixed-variant": "#28486f",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#ccdbf2",
+                        "tertiary-fixed": "#d3e4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#233143",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#001f24",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#d4e4fa",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#d4e4fa",
+                        "tertiary-fixed-dim": "#a9c9f6",
+                        "primary-fixed-dim": "#a4c9ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-tint": "#336097",
+                        "outline": "#737780",
+                        "on-primary-fixed-variant": "#15487d",
+                        "on-primary-fixed": "#001c39",
+                        "surface": "#f8f9ff",
+                        "inverse-on-surface": "#e9f1ff",
+                        "on-primary-container": "#80aae6",
+                        "surface-container": "#e5efff",
+                        "secondary-container": "#6debfd",
+                        "on-secondary-fixed-variant": "#004f57",
+                        "on-secondary-container": "#006974",
+                        "primary-container": "#023e73",
+                        "secondary": "#006973",
+                        "on-tertiary-container": "#8cabd6",
+                        "on-surface-variant": "#42474f",
+                        "on-background": "#0d1c2d",
+                        "tertiary-container": "#1d3f65",
+                        "background": "#f8f9ff",
+                        "outline-variant": "#c2c6d1",
+                        "surface-container-low": "#eef4ff",
+                        "on-surface": "#0d1c2d",
+                        "on-tertiary-fixed": "#001c38",
+                        "inverse-primary": "#a4c9ff",
+                        "surface-container-high": "#dbe9ff",
+                        "tertiary": "#00294d",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#94f1ff",
+                        "secondary-fixed-dim": "#56d7e9",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "stack-lg": "24px",
+                        "stack-md": "16px",
+                        "unit": "4px",
+                        "container-max-width": "1200px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #E8F7FA;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-shadow {
+            box-shadow: 0px 4px 20px rgba(2, 62, 115, 0.08);
+        }
+        .transition-soft {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        input:focus {
+            outline: none;
+            border-color: #0FAEBF !important;
+            box-shadow: 0 0 0 4px rgba(15, 174, 191, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col text-on-surface">
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="healing">healing</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">RutalREN</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-lg text-primary hover:bg-surface-container-low px-3 py-1 rounded transition-colors">ES</button>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<main class="flex-grow pt-24 pb-12 px-margin-mobile max-w-lg mx-auto w-full">
+<a class="inline-flex items-center gap-2 text-primary hover:text-on-primary-fixed-variant transition-soft mb-12 group" href="#">
+<span class="material-symbols-outlined group-active:-translate-x-1 transition-transform" data-icon="arrow_back">arrow_back</span>
+<span class="font-label-lg text-label-lg">Volver al inicio</span>
+</a>
+<div class="space-y-stack-lg">
+<section>
+<h1 class="font-display-lg text-display-lg text-primary mb-stack-sm">Ingresa tu DNI</h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    Para esta demo, usa uno de los DNIs mostrados en la pantalla anterior para acceder a tu ruta de cuidado personalizada.
+                </p>
+</section>
+<div class="bg-white p-6 rounded-xl custom-shadow space-y-6">
+<div class="space-y-2">
+<label class="font-label-lg text-label-lg text-on-surface-variant" for="dni">Número de DNI</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline" data-icon="badge">badge</span>
+<input class="w-full h-14 pl-12 pr-4 bg-white border border-outline-variant rounded-xl font-body-md text-body-md transition-soft focus:ring-0" id="dni" placeholder="Ej: 12345678X" type="text"/>
+</div>
+</div>
+<button class="w-full bg-primary-container text-white h-14 rounded-xl flex items-center justify-center gap-2 font-label-lg text-label-lg hover:brightness-110 active:scale-[0.98] transition-all custom-shadow">
+                    Continuar
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 gap-gutter mt-12">
+<div class="bg-surface-container-low border border-primary/5 p-5 rounded-xl flex items-start gap-4">
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-primary">Acceso Seguro</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Tus datos médicos están encriptados y protegidos bajo los más altos estándares de seguridad institucional.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto px-margin-mobile py-8 flex flex-col items-center gap-4 text-center">
+<div class="flex gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacidad</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Soporte</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Términos</a>
+</div>
+<p class="font-label-sm text-label-sm text-outline-variant">© 2024 RutalREN Oncology Care. Todos los derechos reservados.</p>
+</footer>
+<script>
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', () => {
+                btn.style.transform = 'scale(0.97)';
+            });
+            btn.addEventListener('touchend', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+
+        const dniInput = document.getElementById('dni');
+        dniInput.addEventListener('input', (e) => {
+            e.target.value = e.target.value.toUpperCase();
+        });
+    </script>
+</body></html>

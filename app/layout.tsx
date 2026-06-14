@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import '@/app/globals.css';
-import { Header } from '@/components/Header';
 import { ModeDemoBanner } from '@/components/ModeDemoBanner';
 import { LangProvider } from '@/context/LangContext';
 
@@ -20,11 +19,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
+      <head>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+      </head>
       <body className={inter.className}>
         <LangProvider>
           <ModeDemoBanner />
-          <Header />
-          <main className="mx-auto max-w-md px-4 pb-8 pt-4">{children}</main>
+          {children}
         </LangProvider>
       </body>
     </html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>RutalREN - Tablero Institucional</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#d4e3ff",
+                    "error": "#ba1a1a",
+                    "primary": "#00284e",
+                    "on-tertiary-fixed-variant": "#28486f",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#ccdbf2",
+                    "tertiary-fixed": "#d3e4ff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#233143",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#001f24",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#d4e4fa",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#d4e4fa",
+                    "tertiary-fixed-dim": "#a9c9f6",
+                    "primary-fixed-dim": "#a4c9ff",
+                    "surface-bright": "#f8f9ff",
+                    "surface-tint": "#336097",
+                    "outline": "#737780",
+                    "on-primary-fixed-variant": "#15487d",
+                    "on-primary-fixed": "#001c39",
+                    "surface": "#f8f9ff",
+                    "inverse-on-surface": "#e9f1ff",
+                    "on-primary-container": "#80aae6",
+                    "surface-container": "#e5efff",
+                    "secondary-container": "#6debfd",
+                    "on-secondary-fixed-variant": "#004f57",
+                    "on-secondary-container": "#006974",
+                    "primary-container": "#023e73",
+                    "secondary": "#006973",
+                    "on-tertiary-container": "#8cabd6",
+                    "on-surface-variant": "#42474f",
+                    "on-background": "#0d1c2d",
+                    "tertiary-container": "#1d3f65",
+                    "background": "#f8f9ff",
+                    "outline-variant": "#c2c6d1",
+                    "surface-container-low": "#eef4ff",
+                    "on-surface": "#0d1c2d",
+                    "on-tertiary-fixed": "#001c38",
+                    "inverse-primary": "#a4c9ff",
+                    "surface-container-high": "#dbe9ff",
+                    "tertiary": "#00294d",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#94f1ff",
+                    "secondary-fixed-dim": "#56d7e9",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "gutter": "16px",
+                    "stack-lg": "24px",
+                    "stack-md": "16px",
+                    "unit": "4px",
+                    "container-max-width": "1200px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .soft-shadow {
+            box-shadow: 0px 4px 20px rgba(2, 62, 115, 0.08);
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(15, 174, 191, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-primary dark:bg-on-background shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="healing">healing</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-primary-fixed">RutalREN</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 text-primary-fixed/80 font-label-lg mr-4">
+<span class="cursor-pointer hover:text-white transition-colors">Route</span>
+<span class="cursor-pointer hover:text-white transition-colors font-bold text-white">Dashboard</span>
+<span class="cursor-pointer hover:text-white transition-colors">Care</span>
+</div>
+<span class="material-symbols-outlined text-primary-fixed cursor-pointer" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<main class="pt-20 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<!-- Header Section -->
+<section class="mb-stack-lg">
+<h1 class="font-display-lg text-display-lg text-primary mb-1">Tablero Institucional</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Vista para médicos y personal administrativo</p>
+</section>
+<!-- KPI Grid -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-gutter mb-stack-lg">
+<!-- Total Pacientes -->
+<div class="bg-white p-5 rounded-xl soft-shadow border border-outline-variant/20 flex flex-col justify-between hover:translate-y-[-2px] transition-transform cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-on-surface-variant font-label-sm uppercase tracking-wider">Total Pacientes</span>
+<div class="bg-surface-container rounded-full p-2">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="group">group</span>
+</div>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface">185</div>
+</div>
+<!-- Riesgo de demora -->
+<div class="bg-white p-5 rounded-xl soft-shadow border-2 border-error/10 flex flex-col justify-between hover:translate-y-[-2px] transition-transform cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-error font-label-sm uppercase tracking-wider">Riesgo de demora</span>
+<div class="bg-error-container rounded-full p-2">
+<span class="material-symbols-outlined text-error text-[20px]" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<div class="font-display-lg text-display-lg text-error">4</div>
+</div>
+<!-- Tratamiento activo -->
+<div class="bg-white p-5 rounded-xl soft-shadow border border-outline-variant/20 flex flex-col justify-between hover:translate-y-[-2px] transition-transform cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-on-surface-variant font-label-sm uppercase tracking-wider">Tratamiento activo</span>
+<div class="bg-secondary-container/20 rounded-full p-2">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface">120</div>
+</div>
+<!-- Citas hoy -->
+<div class="bg-white p-5 rounded-xl soft-shadow border border-outline-variant/20 flex flex-col justify-between hover:translate-y-[-2px] transition-transform cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-on-surface-variant font-label-sm uppercase tracking-wider">Citas hoy</span>
+<div class="bg-tertiary-fixed rounded-full p-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]" data-icon="event">event</span>
+</div>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface">15</div>
+</div>
+</section>
+<!-- Patients List Header -->
+<section class="flex items-center justify-between mb-stack-md">
+<h2 class="font-headline-md text-headline-md text-primary">Pacientes Prioritarios</h2>
+<div class="flex gap-2">
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-full border border-outline text-label-sm font-label-sm hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                    Filtrar
+                </button>
+</div>
+</section>
+<!-- Patient Cards Layout -->
+<section class="space-y-4">
+<!-- Patient 1: Ana Torres -->
+<div class="bg-white rounded-xl soft-shadow border border-outline-variant/30 overflow-hidden group">
+<div class="p-5">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Ana Torres" class="w-14 h-14 rounded-full object-cover border-2 border-secondary/20" data-alt="A professional close-up portrait of a middle-aged woman with a warm expression, wearing professional attire. She is set against a clean, softly lit medical office background with gentle blue and white tones. The lighting is bright and even, conveying a sense of calm and institutional professionalism typical of a modern healthcare environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFaNv0_EDLMTeAICcWDxYIZTu_S-eqKmadwGlqgarAWcjmWmNh0wsLDTLMlWYoJOcHb4fMNtZekLFBGz4zCMPFkOGTFU2Tfggq8UKFRgyiiL5EMjGwR_wsye_956G9PwCIDQKIaksZNnUZehk3TXFFGpTGcMBkbBb-OqbiRk7lmYOuJdD3aWOFvrTuMawr_rElNualeGfYJt7QT50IMlOGQCWcjA71-_OspBMMO7fknoCk551SN80HMLtn8ky37haF1Ju4ac1niJYT"/>
+<div class="absolute -bottom-1 -right-1 bg-white p-0.5 rounded-full">
+<div class="bg-error w-4 h-4 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[10px]" data-icon="priority_high">priority_high</span>
+</div>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Ana Torres</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">47 años • Huancayo, Junín</p>
+</div>
+</div>
+<div class="bg-error-container/40 text-error px-3 py-1 rounded-full text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="error" style="font-variation-settings: 'FILL' 1;">error</span>
+                            En riesgo
+                        </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg border-t border-outline-variant/10 pt-4">
+<div>
+<p class="text-label-sm text-on-surface-variant font-label-sm uppercase mb-1">Paso actual</p>
+<div class="bg-secondary-container/10 border border-secondary/10 rounded-lg p-3 active-glow">
+<p class="text-secondary font-bold text-body-md">Consulta con la médica especialista</p>
+<p class="text-on-surface-variant text-label-sm mt-1">Tiempo en paso: <span class="text-error font-bold">6 días</span></p>
+</div>
+</div>
+<div class="flex flex-col justify-end">
+<p class="text-label-sm text-on-surface-variant font-label-sm uppercase mb-1">Próxima cita</p>
+<p class="text-on-surface font-semibold text-body-md">20 de junio de 2026</p>
+<p class="text-on-surface-variant text-label-sm">Ginecología Oncológica</p>
+</div>
+</div>
+</div>
+<button class="w-full bg-secondary hover:bg-secondary/90 text-white font-bold py-3 flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+                    Ver ruta
+                    <span class="material-symbols-outlined text-[20px]" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+<!-- Patient 2: Juan Pérez -->
+<div class="bg-white rounded-xl soft-shadow border border-outline-variant/30 overflow-hidden group">
+<div class="p-5">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<img alt="Juan Pérez" class="w-14 h-14 rounded-full object-cover border-2 border-primary/10" data-alt="A portrait of a middle-aged Latino man with graying hair and a friendly, sincere expression. He is wearing a simple polo shirt, posed against a soft, out-of-focus background of a light-filled clinical reception area. The overall aesthetic is clean, empathetic, and clinical, utilizing a high-key lighting setup with soft blue accents in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPxtdNX8y7bIE4gxFIRlFNiMIhz5UT3d1TpTqwXGTO7tJXPpXmdE2HKCTPktBbtpzEDIadENXj-OsWZKKP_lzOngsUCkzB7MfmSGSmATK3N7_ZR7qjD6Df8RTAKkE8sZejk7zRAQH9OMCeueW1NEUn884nUenliULlYGDXYF-kwx6c1MB4-HOUgH_8MFzI9U8z0TTLQWPGU305pSYjVhiivQn5ko6KtMjleE9hxkQI9d9MMk_7qRiBkuqA_7KBrmEIgrI4Ir5WX82O"/>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Juan Pérez</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">52 años • Lima</p>
+</div>
+</div>
+<div class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-full text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+                            Al día
+                        </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg border-t border-outline-variant/10 pt-4">
+<div>
+<p class="text-label-sm text-on-surface-variant font-label-sm uppercase mb-1">Paso actual</p>
+<div class="bg-surface-container rounded-lg p-3">
+<p class="text-on-surface font-bold text-body-md">Evaluación Pre-quirúrgica</p>
+<p class="text-on-surface-variant text-label-sm mt-1">Tiempo en paso: 2 días</p>
+</div>
+</div>
+<div class="flex flex-col justify-end">
+<p class="text-label-sm text-on-surface-variant font-label-sm uppercase mb-1">Próxima cita</p>
+<p class="text-on-surface font-semibold text-body-md">25 de junio de 2026</p>
+<p class="text-on-surface-variant text-label-sm">Cirugía General</p>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary/95 text-white font-bold py-3 flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+                    Ver ruta
+                    <span class="material-symbols-outlined text-[20px]" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+<!-- Patient 3: Maria Elena -->
+<div class="bg-white rounded-xl soft-shadow border border-outline-variant/30 overflow-hidden group">
+<div class="p-5">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-4">
+<img alt="Maria Elena" class="w-14 h-14 rounded-full object-cover border-2 border-primary/10" data-alt="A portrait of an elderly woman with short white hair and a wise, calm look. She is wearing a soft blue cardigan. The lighting is natural and bright, coming from the side to create gentle shadows that highlight her features without being harsh. The background is a clean, minimalist interior with white walls and subtle medical equipment hints." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBmqy342eEMMjjY0ZXm6vMyJI5KTY7-MJsZN1pcwp-8uN2GCQJ7opn9M3u83K6p8Rly9lu4a8DncrjbqsNZYF0gkgQMijqXjXmy94USNGwSJRkQWz-ninm6wfYMmSll7xDvKhUsnkMipL5JJJKEig0hK_5BQNsWKv9CZHj4cBaH1UiFslRgTGA_YWtYvHf--3tPFhN6FOf8bUOMm-OlJpE-7loyur_NN3fjHGO9Y1T_kujPKpc3aaFFr4_l7u-9QvKenJJrHnIluGT"/>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Maria Elena Quispe</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">68 años • Cusco</p>
+</div>
+</div>
+<div class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-full text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="pending">pending</span>
+                            En espera
+                        </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg border-t border-outline-variant/10 pt-4">
+<div>
+<p class="text-label-sm text-on-surface-variant font-label-sm uppercase mb-1">Paso actual</p>
+<div class="bg-surface-container rounded-lg p-3">
+<p class="text-on-surface font-bold text-body-md">Quimioterapia Ciclo 2</p>
+<p class="text-on-surface-variant text-label-sm mt-1">Tiempo en paso: 1 día</p>
+</div>
+</div>
+<div class="flex flex-col justify-end">
+<p class="text-label-sm text-on-surface-variant font-label-sm uppercase mb-1">Próxima cita</p>
+<p class="text-on-surface font-semibold text-body-md">22 de junio de 2026</p>
+<p class="text-on-surface-variant text-label-sm">Oncología Médica</p>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary/95 text-white font-bold py-3 flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+                    Ver ruta
+                    <span class="material-symbols-outlined text-[20px]" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-2 pb-safe bg-surface border-t border-outline-variant/10 shadow-[0px_-4px_20px_rgba(2,62,115,0.08)]">
+<div class="flex flex-col items-center justify-center text-on-surface-variant group cursor-pointer">
+<span class="material-symbols-outlined text-[24px]" data-icon="route">route</span>
+<span class="font-label-sm text-label-sm mt-1">Ruta</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 group cursor-pointer">
+<span class="material-symbols-outlined text-[24px]" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-sm text-label-sm mt-1">Tablero</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant group cursor-pointer">
+<span class="material-symbols-outlined text-[24px]" data-icon="medical_services">medical_services</span>
+<span class="font-label-sm text-label-sm mt-1">Cuidado</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant group cursor-pointer">
+<span class="material-symbols-outlined text-[24px]" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">Perfil</span>
+</div>
+</nav>
+<script>
+        // Simple interactive effects
+        document.querySelectorAll('button, div[role="button"]').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>
