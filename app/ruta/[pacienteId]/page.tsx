@@ -141,7 +141,7 @@ export default function RutaPage({ params }: { params: { pacienteId: string } })
                     <div className="flex-none w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shadow-[0px_4px_12px_rgba(0,40,78,0.25)] ring-4 ring-primary-fixed">
                       <span className="material-symbols-outlined text-white" style={{ fontVariationSettings: "'FILL' 1" }}>medical_services</span>
                     </div>
-                    <div className="flex-1 bg-primary-container p-6 rounded-2xl shadow-lg border border-primary/20">
+                    <div className="current-step-pulse flex-1 bg-primary-container p-6 rounded-2xl border border-primary/20">
                       <div className="flex items-center gap-2 mb-2">
                         <span className="font-label-sm text-primary-fixed">Paso {paso.orden}</span>
                         <span className="font-label-sm text-on-secondary font-bold px-2 py-0.5 bg-secondary rounded-full">Aquí estás ahora</span>

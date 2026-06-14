@@ -1,11 +1,28 @@
 'use client';
 
+import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Paciente } from '@/data/pacientes';
 import { pacientes } from '@/data/pacientes';
 import { rutaClinica } from '@/data/ruta-clinica';
 
 type EstadoTablero = 'en-tratamiento' | 'riesgo-demora' | 'en-proceso';
+type FiltroTablero = 'todos' | 'riesgo-demora' | 'en-tratamiento' | 'citas-hoy';
+
+interface PacienteTablero {
+  paciente: Paciente;
+  estado: EstadoTablero;
+  tieneCitaHoy: boolean;
+}
+
+interface MetricCardProps {
+  active: boolean;
+  icon: string;
+  label: string;
+  onClick: () => void;
+  tone: 'primary' | 'error' | 'secondary' | 'tertiary';
+  value: number;
+}
 
 const tiempoEnPaso: Record<string, string> = {
   'ana-torres': '6 días',
@@ -18,15 +35,125 @@ function calcularEstado(paciente: Paciente): EstadoTablero {
   const pasosAvanzados = ['cirugia-oncologica', 'radioterapia', 'seguimiento'];
   const pasosCriticos = ['examenes-preoperatorios', 'programacion-tratamiento'];
 
+  if (paciente.id === 'lucia-cuidadora') return 'riesgo-demora';
   if (pasosAvanzados.includes(paciente.pasoActualId)) return 'en-tratamiento';
   if (pasosCriticos.includes(paciente.pasoActualId)) return 'riesgo-demora';
   return 'en-proceso';
 }
 
+function normalizarTexto(valor: string) {
+  return valor
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function tieneCitaHoy(paciente: Paciente) {
+  if (!paciente.proximaCita) return false;
+
+  const hoy = new Intl.DateTimeFormat('es-PE', {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'America/Lima',
+    year: 'numeric',
+  }).format(new Date());
+
+  return normalizarTexto(paciente.proximaCita.fecha) === normalizarTexto(hoy);
+}
+
+const metricToneClasses = {
+  primary: {
+    active: 'border-primary bg-primary/5 ring-2 ring-primary/10',
+    icon: 'bg-surface-container text-primary',
+    label: 'text-on-surface-variant',
+    value: 'text-on-surface',
+  },
+  error: {
+    active: 'border-error bg-error-container/20 ring-2 ring-error/10',
+    icon: 'bg-error-container text-error',
+    label: 'text-error',
+    value: 'text-error',
+  },
+  secondary: {
+    active: 'border-secondary bg-secondary-container/10 ring-2 ring-secondary/10',
+    icon: 'bg-secondary-container/30 text-secondary',
+    label: 'text-on-surface-variant',
+    value: 'text-on-surface',
+  },
+  tertiary: {
+    active: 'border-tertiary bg-tertiary-fixed/40 ring-2 ring-tertiary/10',
+    icon: 'bg-tertiary-fixed text-tertiary',
+    label: 'text-on-surface-variant',
+    value: 'text-on-surface',
+  },
+};
+
+function MetricCard({ active, icon, label, onClick, tone, value }: MetricCardProps) {
+  const toneClasses = metricToneClasses[tone];
+
+  return (
+    <button
+      aria-pressed={active}
+      className={`min-h-[124px] rounded-xl border bg-white p-4 text-left shadow-[0px_4px_20px_rgba(2,62,115,0.08)] transition-all hover:-translate-y-0.5 hover:shadow-[0px_8px_24px_rgba(2,62,115,0.12)] active:scale-[0.98] ${
+        active ? toneClasses.active : 'border-outline-variant/20'
+      }`}
+      onClick={onClick}
+      type="button"
+    >
+      <div className="flex h-full flex-col justify-between gap-4">
+        <div className="flex items-start justify-between gap-3">
+          <span className={`text-sm font-semibold uppercase leading-snug ${toneClasses.label}`}>{label}</span>
+          <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${toneClasses.icon}`}>
+            <span className="material-symbols-outlined text-[22px]" style={{ fontVariationSettings: tone === 'error' || tone === 'secondary' ? "'FILL' 1" : undefined }}>
+              {icon}
+            </span>
+          </span>
+        </div>
+        <span className={`font-display-lg text-display-lg ${toneClasses.value}`}>{value}</span>
+      </div>
+    </button>
+  );
+}
+
 export default function TableroPage() {
   const router = useRouter();
-  const totalPacientes = 185; // Static to match design or use pacientes.length
-  const pacientesTratamiento = pacientes.filter((paciente) => calcularEstado(paciente) === 'en-tratamiento').length;
+  const [filtroActivo, setFiltroActivo] = useState<FiltroTablero>('todos');
+
+  const pacientesTablero = useMemo<PacienteTablero[]>(
+    () =>
+      pacientes.map((paciente) => ({
+        estado: calcularEstado(paciente),
+        paciente,
+        tieneCitaHoy: tieneCitaHoy(paciente),
+      })),
+    [],
+  );
+
+  const conteos = useMemo(
+    () => ({
+      citasHoy: pacientesTablero.filter((item) => item.tieneCitaHoy).length,
+      riesgoDemora: pacientesTablero.filter((item) => item.estado === 'riesgo-demora').length,
+      todos: pacientesTablero.length,
+      tratamientoActivo: pacientesTablero.filter((item) => item.estado === 'en-tratamiento').length,
+    }),
+    [pacientesTablero],
+  );
+
+  const pacientesFiltrados = useMemo(() => {
+    if (filtroActivo === 'todos') return pacientesTablero;
+    if (filtroActivo === 'citas-hoy') return pacientesTablero.filter((item) => item.tieneCitaHoy);
+    return pacientesTablero.filter((item) => item.estado === filtroActivo);
+  }, [filtroActivo, pacientesTablero]);
+
+  const filtroActual =
+    {
+      'citas-hoy': 'Citas hoy',
+      'en-tratamiento': 'Tratamiento activo',
+      'riesgo-demora': 'Riesgo de demora',
+      todos: 'Total pacientes',
+    }[filtroActivo];
 
   return (
     <div className="bg-[#f8f9ff] text-on-background min-h-screen pb-32">
@@ -59,62 +186,72 @@ export default function TableroPage() {
           <p className="font-body-md text-body-md text-on-surface-variant">Vista para médicos y personal administrativo</p>
         </section>
 
-        <section className="grid grid-cols-2 md:grid-cols-4 gap-gutter mb-stack-lg">
-          <div className="bg-white p-5 rounded-xl shadow-[0px_4px_20px_rgba(2,62,115,0.08)] border border-outline-variant/20 flex flex-col justify-between hover:translate-y-[-2px] transition-transform cursor-pointer">
-            <div className="flex justify-between items-start mb-2">
-              <span className="text-on-surface-variant font-label-sm uppercase tracking-wider">Total Pacientes</span>
-              <div className="bg-surface-container rounded-full p-2">
-                <span className="material-symbols-outlined text-primary text-[20px]">group</span>
-              </div>
-            </div>
-            <div className="font-display-lg text-display-lg text-on-surface">{totalPacientes}</div>
-          </div>
-
-          <div className="bg-white p-5 rounded-xl shadow-[0px_4px_20px_rgba(2,62,115,0.08)] border-2 border-error/10 flex flex-col justify-between hover:translate-y-[-2px] transition-transform cursor-pointer">
-            <div className="flex justify-between items-start mb-2">
-              <span className="text-error font-label-sm uppercase tracking-wider">Riesgo de demora</span>
-              <div className="bg-error-container rounded-full p-2">
-                <span className="material-symbols-outlined text-error text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>warning</span>
-              </div>
-            </div>
-            <div className="font-display-lg text-display-lg text-error">4</div>
-          </div>
-
-          <div className="bg-white p-5 rounded-xl shadow-[0px_4px_20px_rgba(2,62,115,0.08)] border border-outline-variant/20 flex flex-col justify-between hover:translate-y-[-2px] transition-transform cursor-pointer">
-            <div className="flex justify-between items-start mb-2">
-              <span className="text-on-surface-variant font-label-sm uppercase tracking-wider">Tratamiento activo</span>
-              <div className="bg-secondary-container/20 rounded-full p-2">
-                <span className="material-symbols-outlined text-secondary text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>favorite</span>
-              </div>
-            </div>
-            <div className="font-display-lg text-display-lg text-on-surface">{pacientesTratamiento > 0 ? pacientesTratamiento : 120}</div>
-          </div>
-
-          <div className="bg-white p-5 rounded-xl shadow-[0px_4px_20px_rgba(2,62,115,0.08)] border border-outline-variant/20 flex flex-col justify-between hover:translate-y-[-2px] transition-transform cursor-pointer">
-            <div className="flex justify-between items-start mb-2">
-              <span className="text-on-surface-variant font-label-sm uppercase tracking-wider">Citas hoy</span>
-              <div className="bg-tertiary-fixed rounded-full p-2">
-                <span className="material-symbols-outlined text-tertiary text-[20px]">event</span>
-              </div>
-            </div>
-            <div className="font-display-lg text-display-lg text-on-surface">15</div>
-          </div>
+        <section className="grid grid-cols-2 gap-gutter mb-stack-lg lg:grid-cols-4">
+          <MetricCard
+            active={filtroActivo === 'todos'}
+            icon="group"
+            label="Total pacientes"
+            onClick={() => setFiltroActivo('todos')}
+            tone="primary"
+            value={conteos.todos}
+          />
+          <MetricCard
+            active={filtroActivo === 'riesgo-demora'}
+            icon="warning"
+            label="Riesgo de demora"
+            onClick={() => setFiltroActivo('riesgo-demora')}
+            tone="error"
+            value={conteos.riesgoDemora}
+          />
+          <MetricCard
+            active={filtroActivo === 'en-tratamiento'}
+            icon="favorite"
+            label="Tratamiento activo"
+            onClick={() => setFiltroActivo('en-tratamiento')}
+            tone="secondary"
+            value={conteos.tratamientoActivo}
+          />
+          <MetricCard
+            active={filtroActivo === 'citas-hoy'}
+            icon="event"
+            label="Citas hoy"
+            onClick={() => setFiltroActivo('citas-hoy')}
+            tone="tertiary"
+            value={conteos.citasHoy}
+          />
         </section>
 
-        <section className="flex items-center justify-between mb-stack-md">
-          <h2 className="font-headline-md text-headline-md text-primary">Pacientes Prioritarios</h2>
-          <div className="flex gap-2">
-            <button className="flex items-center gap-1 px-3 py-1.5 rounded-full border border-outline text-label-sm font-label-sm hover:bg-surface-container transition-colors">
-              <span className="material-symbols-outlined text-[18px]">filter_list</span>
-              Filtrar
-            </button>
+        <section className="flex flex-col gap-3 mb-stack-md sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-headline-md text-headline-md text-primary">Pacientes Prioritarios</h2>
+            <p className="text-label-sm font-label-sm text-on-surface-variant">
+              {filtroActual} ({pacientesFiltrados.length})
+            </p>
           </div>
+          {filtroActivo !== 'todos' && (
+            <button
+              className="flex min-h-[40px] items-center justify-center gap-2 self-start rounded-full border border-outline px-3 py-1.5 text-label-sm font-label-sm text-on-surface-variant transition-colors hover:bg-surface-container sm:self-auto"
+              onClick={() => setFiltroActivo('todos')}
+              type="button"
+            >
+              <span className="material-symbols-outlined text-[18px]">close</span>
+              Mostrar todos
+            </button>
+          )}
         </section>
 
         <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {pacientes.map((paciente) => {
+          {pacientesFiltrados.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-outline-variant/60 bg-white p-8 text-center shadow-[0px_4px_20px_rgba(2,62,115,0.06)] md:col-span-2">
+              <span className="material-symbols-outlined mb-3 text-4xl text-outline">event_busy</span>
+              <p className="font-headline-md text-headline-md text-on-surface">Sin pacientes para este filtro</p>
+              <p className="mt-1 text-body-md font-body-md text-on-surface-variant">
+                Selecciona otro estado o vuelve al total de pacientes.
+              </p>
+            </div>
+          ) : (
+            pacientesFiltrados.map(({ paciente, estado, tieneCitaHoy }) => {
             const paso = rutaClinica.find((item) => item.id === paciente.pasoActualId);
-            const estado = paciente.id === 'lucia-cuidadora' ? 'riesgo-demora' : calcularEstado(paciente);
             const tiempo = tiempoEnPaso[paciente.id] ?? 'Sin dato';
 
             let badgeWrapper = 'bg-surface-container text-on-surface-variant';
@@ -178,7 +315,14 @@ export default function TableroPage() {
                     {paciente.proximaCita && (
                       <div className="flex flex-col justify-end">
                         <p className="text-label-sm text-on-surface-variant font-label-sm uppercase mb-1">Próxima cita</p>
-                        <p className="text-on-surface font-semibold text-body-md">{paciente.proximaCita.fecha}</p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-on-surface font-semibold text-body-md">{paciente.proximaCita.fecha}</p>
+                          {tieneCitaHoy && (
+                            <span className="rounded-full bg-tertiary-fixed px-2 py-0.5 text-label-sm font-bold text-tertiary">
+                              Hoy
+                            </span>
+                          )}
+                        </div>
                         <p className="text-on-surface-variant text-label-sm">{paciente.proximaCita.servicio.split('—')[0]}</p>
                       </div>
                     )}
@@ -193,7 +337,8 @@ export default function TableroPage() {
                 </button>
               </div>
             );
-          })}
+            })
+          )}
         </section>
       </main>
 
