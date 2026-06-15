@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { LangToggle } from '@/components/LangToggle';
+import { SymbolIcon, type SymbolIconName } from '@/components/SymbolIcon';
 import type { Paciente } from '@/data/pacientes';
 import { getPacientes, getRutaClinica } from '@/lib/localized-data';
 import { useI18n, useLang, type Lang } from '@/lib/i18n';
@@ -18,7 +19,7 @@ interface PacienteTablero {
 
 interface MetricCardProps {
   active: boolean;
-  icon: string;
+  icon: SymbolIconName;
   label: string;
   onClick: () => void;
   tone: 'primary' | 'error' | 'secondary' | 'tertiary';
@@ -115,9 +116,7 @@ function MetricCard({ active, icon, label, onClick, tone, value }: MetricCardPro
         <div className="flex items-start justify-between gap-3">
           <span className={`text-sm font-semibold uppercase leading-snug ${toneClasses.label}`}>{label}</span>
           <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${toneClasses.icon}`}>
-            <span className="material-symbols-outlined text-[22px]" style={{ fontVariationSettings: tone === 'error' || tone === 'secondary' ? "'FILL' 1" : undefined }}>
-              {icon}
-            </span>
+            <SymbolIcon className="text-[22px]" name={icon} />
           </span>
         </div>
         <span className={`font-display-lg text-display-lg ${toneClasses.value}`}>{value}</span>
@@ -168,14 +167,22 @@ export default function TableroPage() {
       todos: t.totalPacientes,
     }[filtroActivo];
 
+  const indicadoresPiloto = [
+    { valor: t.indicadorEsperaValor, texto: t.indicadorEsperaTexto, icono: 'timer' },
+    { valor: t.indicadorCirugiaValor, texto: t.indicadorCirugiaTexto, icono: 'surgical' },
+    { valor: t.indicadorGineValor, texto: t.indicadorGineTexto, icono: 'person_alert' },
+  ] as const;
+
+  const criteriosPriorizacion = [t.criterioDias, t.criterioDocumentos, t.criterioRuta, t.criterioCita];
+
   return (
     <div className="bg-[#f8f9ff] text-on-background min-h-screen pb-32">
-      <header className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-primary shadow-sm">
-        <div className="flex items-center gap-3">
-          <span className="material-symbols-outlined text-primary-fixed" data-icon="healing">healing</span>
-          <span className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-primary-fixed">RutalREN</span>
+      <header className="fixed left-0 top-0 z-50 flex min-h-16 w-full items-center justify-between gap-2 bg-primary px-margin-mobile py-2 shadow-sm md:px-margin-desktop">
+        <div className="flex min-w-0 items-center gap-3">
+          <SymbolIcon className="text-primary-fixed" name="healing" />
+          <span className="hidden font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary-fixed sm:inline md:font-headline-lg md:text-headline-lg">RutaIREN</span>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <div className="hidden md:flex gap-6 text-primary-fixed/80 font-label-lg mr-4">
             <span className="cursor-pointer hover:text-white transition-colors" onClick={() => router.push('/')}>{t.navRoute}</span>
             <span className="cursor-pointer hover:text-white transition-colors font-bold text-white">{t.navDashboard}</span>
@@ -184,7 +191,7 @@ export default function TableroPage() {
           <nav aria-label={t.idioma}>
             <LangToggle />
           </nav>
-          <span className="material-symbols-outlined text-primary-fixed cursor-pointer" data-icon="account_circle">account_circle</span>
+          <SymbolIcon className="cursor-pointer text-primary-fixed" name="account_circle" />
         </div>
       </header>
 
@@ -200,6 +207,39 @@ export default function TableroPage() {
         <section className="mb-stack-lg">
           <h1 className="font-display-lg text-display-lg text-primary mb-1">{t.tableroInstitucional}</h1>
           <p className="font-body-md text-body-md text-on-surface-variant">{t.tableroDescripcion}</p>
+        </section>
+
+        <section className="mb-stack-lg grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="rounded-lg border border-outline-variant/20 bg-white p-5 shadow-[0px_4px_20px_rgba(2,62,115,0.08)]">
+            <div className="mb-4 flex items-start gap-3">
+              <SymbolIcon className="text-secondary" name="monitoring" />
+              <div>
+                <h2 className="font-headline-md text-headline-md text-primary">{t.pilotoTitulo}</h2>
+                <p className="mt-1 text-body-md font-body-md text-on-surface-variant">{t.pilotoDescripcion}</p>
+              </div>
+            </div>
+            <div className="grid gap-3 md:grid-cols-3">
+              {indicadoresPiloto.map((indicador) => (
+                <article key={indicador.valor} className="rounded-lg bg-surface-container-low p-4">
+                  <SymbolIcon className="text-secondary" name={indicador.icono} />
+                  <p className="mt-2 text-2xl font-bold text-primary">{indicador.valor}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-on-surface-variant">{indicador.texto}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-outline-variant/20 bg-white p-5 shadow-[0px_4px_20px_rgba(2,62,115,0.08)]">
+            <h2 className="font-headline-md text-headline-md text-primary">{t.criterioTitulo}</h2>
+            <ul className="mt-4 space-y-3">
+              {criteriosPriorizacion.map((criterio) => (
+                <li key={criterio} className="flex gap-3 rounded-lg bg-surface-container-low p-3 text-body-md font-body-md text-on-surface-variant">
+                  <SymbolIcon className="text-secondary" name="rule" />
+                  {criterio}
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section className="grid grid-cols-2 gap-gutter mb-stack-lg lg:grid-cols-4">
@@ -250,7 +290,7 @@ export default function TableroPage() {
               onClick={() => setFiltroActivo('todos')}
               type="button"
             >
-              <span className="material-symbols-outlined text-[18px]">close</span>
+              <SymbolIcon className="text-[18px]" name="close" />
               {t.mostrarTodos}
             </button>
           )}
@@ -259,7 +299,7 @@ export default function TableroPage() {
         <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {pacientesFiltrados.length === 0 ? (
             <div className="rounded-xl border border-dashed border-outline-variant/60 bg-white p-8 text-center shadow-[0px_4px_20px_rgba(2,62,115,0.06)] md:col-span-2">
-              <span className="material-symbols-outlined mb-3 text-4xl text-outline">event_busy</span>
+              <SymbolIcon className="mb-3 text-4xl text-outline" name="event_busy" />
               <p className="font-headline-md text-headline-md text-on-surface">{t.sinPacientesFiltroTitulo}</p>
               <p className="mt-1 text-body-md font-body-md text-on-surface-variant">
                 {t.sinPacientesFiltroTexto}
@@ -269,11 +309,16 @@ export default function TableroPage() {
             pacientesFiltrados.map(({ paciente, estado, tieneCitaHoy }) => {
             const paso = rutaClinica.find((item) => item.id === paciente.pasoActualId);
             const tiempo = tiempoEnPaso[lang][paciente.id] ?? t.sinDato;
+            const accionSugerida =
+              estado === 'riesgo-demora'
+                ? t.accionRiesgo
+                : estado === 'en-tratamiento'
+                  ? t.accionTratamiento
+                  : t.accionProceso;
 
             let badgeWrapper = 'bg-surface-container text-on-surface-variant';
-            let badgeIcon = 'check_circle';
+            let badgeIcon: SymbolIconName = 'check_circle';
             let badgeText = t.enProceso;
-            let fill = false;
             let currentStepStyle = 'bg-surface-container rounded-lg p-3';
             let timeColor = 'text-on-surface-variant';
 
@@ -281,7 +326,6 @@ export default function TableroPage() {
               badgeWrapper = 'bg-error-container/40 text-error';
               badgeIcon = 'error';
               badgeText = t.enRiesgo;
-              fill = true;
               currentStepStyle = 'bg-secondary-container/10 border border-secondary/10 rounded-lg p-3 shadow-[0_0_15px_rgba(15,174,191,0.2)]';
               timeColor = 'text-error font-bold';
             } else if (estado === 'en-tratamiento') {
@@ -302,7 +346,7 @@ export default function TableroPage() {
                         {estado === 'riesgo-demora' && (
                           <div className="absolute -bottom-1 -right-1 bg-white p-0.5 rounded-full">
                             <div className="bg-error w-4 h-4 rounded-full flex items-center justify-center">
-                              <span className="material-symbols-outlined text-white text-[10px]">priority_high</span>
+                              <SymbolIcon className="text-[10px] text-white" name="priority_high" />
                             </div>
                           </div>
                         )}
@@ -313,7 +357,7 @@ export default function TableroPage() {
                       </div>
                     </div>
                     <div className={`${badgeWrapper} px-3 py-1 rounded-full text-label-sm font-bold flex items-center gap-1`}>
-                      <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: fill ? "'FILL' 1" : undefined }}>{badgeIcon}</span>
+                      <SymbolIcon className="text-[16px]" name={badgeIcon} />
                       {badgeText}
                     </div>
                   </div>
@@ -343,38 +387,53 @@ export default function TableroPage() {
                       </div>
                     )}
                   </div>
+                  <div className="mt-4 rounded-lg bg-surface-container-low p-3">
+                    <p className="text-label-sm font-label-sm uppercase text-on-surface-variant">{t.accionSugerida}</p>
+                    <p className="mt-1 text-body-md font-semibold text-on-surface">{accionSugerida}</p>
+                  </div>
                 </div>
                 <button 
                   onClick={() => router.push(`/ruta/${paciente.id}`)}
                   className={`min-h-[44px] w-full ${estado === 'riesgo-demora' ? 'bg-secondary hover:bg-secondary/90' : 'bg-primary hover:bg-primary/95'} text-white font-bold py-3 flex items-center justify-center gap-2 transition-all active:scale-[0.99]`}
+                  type="button"
                 >
                   {t.verRuta}
-                  <span className="material-symbols-outlined text-[20px]">open_in_new</span>
+                  <SymbolIcon className="text-[20px]" name="open_in_new" />
                 </button>
               </div>
             );
             })
           )}
         </section>
+
+        <section className="mt-stack-lg rounded-lg border border-outline-variant/20 bg-white p-5 shadow-[0px_4px_20px_rgba(2,62,115,0.08)]">
+          <div className="flex gap-3">
+            <SymbolIcon className="text-primary" name="verified_user" />
+            <div>
+              <h2 className="font-headline-md text-headline-md text-primary">{t.tableroEticaTitulo}</h2>
+              <p className="mt-1 text-body-md font-body-md text-on-surface-variant">{t.tableroEticaTexto}</p>
+            </div>
+          </div>
+        </section>
       </main>
 
       <nav className="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-2 pb-safe bg-surface border-t border-outline-variant/10 shadow-[0px_-4px_20px_rgba(2,62,115,0.08)]">
-        <div className="flex flex-col items-center justify-center text-on-surface-variant group cursor-pointer" onClick={() => router.push('/')}>
-          <span className="material-symbols-outlined text-[24px]">route</span>
+        <button className="flex min-h-[44px] flex-col items-center justify-center text-on-surface-variant group" onClick={() => router.push('/')} type="button">
+          <SymbolIcon className="text-[24px]" name="route" />
           <span className="font-label-sm text-label-sm mt-1">{t.navRuta}</span>
-        </div>
-        <div className="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 group cursor-pointer">
-          <span className="material-symbols-outlined text-[24px]" style={{ fontVariationSettings: "'FILL' 1" }}>dashboard</span>
+        </button>
+        <button className="flex min-h-[44px] flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 group" type="button">
+          <SymbolIcon className="text-[24px]" name="dashboard" />
           <span className="font-label-sm text-label-sm mt-1">{t.navTablero}</span>
-        </div>
-        <div className="flex flex-col items-center justify-center text-on-surface-variant group cursor-pointer">
-          <span className="material-symbols-outlined text-[24px]">medical_services</span>
+        </button>
+        <button className="flex min-h-[44px] flex-col items-center justify-center text-on-surface-variant group" type="button">
+          <SymbolIcon className="text-[24px]" name="medical_services" />
           <span className="font-label-sm text-label-sm mt-1">{t.navCuidado}</span>
-        </div>
-        <div className="flex flex-col items-center justify-center text-on-surface-variant group cursor-pointer">
-          <span className="material-symbols-outlined text-[24px]">person</span>
+        </button>
+        <button className="flex min-h-[44px] flex-col items-center justify-center text-on-surface-variant group" type="button">
+          <SymbolIcon className="text-[24px]" name="person" />
           <span className="font-label-sm text-label-sm mt-1">{t.navPerfil}</span>
-        </div>
+        </button>
       </nav>
     </div>
   );

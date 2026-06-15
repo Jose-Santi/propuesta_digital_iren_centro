@@ -3,6 +3,7 @@
 import { notFound, redirect, useRouter } from 'next/navigation';
 import { LangToggle } from '@/components/LangToggle';
 import { PatientInfoButton } from '@/components/PatientInfoButton';
+import { SymbolIcon } from '@/components/SymbolIcon';
 import { getPacienteById, getPasoClinicoById } from '@/lib/localized-data';
 import { useI18n, useLang } from '@/lib/i18n';
 
@@ -36,12 +37,12 @@ export default function PasoPage({ params }: { params: { pacienteId: string; pas
 
   return (
     <div className="bg-background text-on-surface min-h-screen pb-32">
-      <header className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface shadow-sm">
-        <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary" data-icon="healing">healing</span>
-          <span className="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">RutalREN</span>
+      <header className="fixed left-0 top-0 z-50 flex min-h-16 w-full items-center justify-between gap-2 bg-surface px-margin-mobile py-2 shadow-sm">
+        <div className="flex min-w-0 items-center gap-2">
+          <SymbolIcon className="text-primary" name="healing" />
+          <span className="hidden font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary sm:inline">RutaIREN</span>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-3">
           <nav aria-label={t.idioma}>
             <LangToggle variant="light" />
           </nav>
@@ -52,7 +53,7 @@ export default function PasoPage({ params }: { params: { pacienteId: string; pas
       <main className="pt-24 px-margin-mobile max-w-container-max-width mx-auto space-y-stack-lg">
         <section className="bg-surface-container-low border border-secondary/20 rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)] relative overflow-hidden">
           <div className="absolute top-0 right-0 p-4 opacity-10">
-            <span className="material-symbols-outlined text-[80px]">domain_verification</span>
+            <SymbolIcon className="text-[80px]" name="domain_verification" />
           </div>
           <div className="relative z-10">
             <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-1">{paso.titulo}</h1>
@@ -66,7 +67,7 @@ export default function PasoPage({ params }: { params: { pacienteId: string; pas
         <div className="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
           <article className="bg-white rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)] active:scale-[0.98] transition-transform">
             <div className="flex items-center gap-3 mb-3">
-              <span className="material-symbols-outlined text-secondary">help</span>
+              <SymbolIcon className="text-secondary" name="help" />
               <h2 className="font-headline-md text-headline-md text-on-surface">{t.queEs}</h2>
             </div>
             <p className="font-body-md text-on-surface-variant leading-relaxed">
@@ -76,24 +77,24 @@ export default function PasoPage({ params }: { params: { pacienteId: string; pas
 
           <article className="bg-white rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)] active:scale-[0.98] transition-transform">
             <div className="flex items-center gap-3 mb-3">
-              <span className="material-symbols-outlined text-secondary">location_on</span>
+              <SymbolIcon className="text-secondary" name="location_on" />
               <h2 className="font-headline-md text-headline-md text-on-surface">{t.adondeIr}</h2>
             </div>
             <p className="font-body-md text-on-surface-variant leading-relaxed font-semibold">
               {paso.adondeIr}
             </p>
-            <div className="mt-4 h-32 rounded-lg bg-surface-container overflow-hidden">
-              <img 
-                alt={t.mapaHospital} 
-                className="w-full h-full object-cover grayscale opacity-50" 
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBt5V6rpyKh6cFpi9FIqqyCpaKSo0lfDZmqbJ5XHegu9bWdARfn7lZpREAGQexSyLhXNT6-gdT4qjmhR8prR8lHy9wDomQPIr7Y586BST1Y77B118qbAb-Yv7Ct61wovMoj8pO5HGCEe5PhXb1uhLTNyOMGrw3C891CBN6zOFx3eRrXPSsrCwUErgpXq1iUbndSE5LQcBNLzy8teCpOCKrd4L6TQ2rhIIe3D1zvrYA_lFQl4o01Pe6qYn7l5dIEWhnKPCBYM2vhRE_"
-              />
+            <div className="mt-4 rounded-lg border border-outline-variant/30 bg-surface-container-low p-4">
+              <div className="flex items-center gap-2">
+                <SymbolIcon className="text-secondary" name="signpost" />
+                <p className="font-label-lg text-label-lg text-primary">{t.orientacionPresencial}</p>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">{t.orientacionPresencialTexto}</p>
             </div>
           </article>
 
           <article className="md:col-span-2 bg-white rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)] active:scale-[0.98] transition-transform">
             <div className="flex items-center gap-3 mb-3">
-              <span className="material-symbols-outlined text-secondary">event_repeat</span>
+              <SymbolIcon className="text-secondary" name="event_repeat" />
               <h2 className="font-headline-md text-headline-md text-on-surface">{t.quePasara}</h2>
             </div>
             <p className="font-body-md text-on-surface-variant leading-relaxed">
@@ -101,15 +102,29 @@ export default function PasoPage({ params }: { params: { pacienteId: string; pas
             </p>
           </article>
 
+          <article className="md:col-span-2 bg-white rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)]">
+            <div className="flex items-center gap-3 mb-4">
+              <SymbolIcon className="text-secondary" name="task_alt" />
+              <h2 className="font-headline-md text-headline-md text-on-surface">{t.antesDeIr}</h2>
+            </div>
+            <ul className="grid gap-3 md:grid-cols-3">
+              {[t.confirmaCita, t.llevaDocumentosClave, t.consultaSiDuda].map((item) => (
+                <li key={item} className="rounded-lg bg-surface-container-low p-4 text-body-md font-body-md text-on-surface-variant">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+
           <article className="md:col-span-2 bg-white rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)] active:scale-[0.98] transition-transform">
             <div className="flex items-center gap-3 mb-4">
-              <span className="material-symbols-outlined text-secondary">assignment</span>
+              <SymbolIcon className="text-secondary" name="assignment" />
               <h2 className="font-headline-md text-headline-md text-on-surface">{t.queLlevar}</h2>
             </div>
             <ul className="space-y-3">
               {paso.documentosRequeridos.map((doc, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span className="material-symbols-outlined text-secondary text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
+                  <SymbolIcon className="text-[20px] text-secondary" name="check_circle" />
                   <span className="font-body-md text-on-surface-variant">{doc}</span>
                 </li>
               ))}
@@ -118,7 +133,7 @@ export default function PasoPage({ params }: { params: { pacienteId: string; pas
 
           <article className="bg-white rounded-xl p-6 shadow-[0px_4px_20px_rgba(2,62,115,0.08)] border-l-4 border-primary active:scale-[0.98] transition-transform">
             <div className="flex items-center gap-3 mb-2">
-              <span className="material-symbols-outlined text-primary">schedule</span>
+              <SymbolIcon className="text-primary" name="schedule" />
               <h2 className="font-headline-md text-headline-md text-on-surface">{t.tiempoEstimado}</h2>
             </div>
             <p className="font-body-md text-on-surface-variant">
@@ -129,7 +144,7 @@ export default function PasoPage({ params }: { params: { pacienteId: string; pas
           {paso.consejoPaciente && (
             <article className="bg-[#FFF8E1] rounded-xl p-6 shadow-sm border border-yellow-200">
               <div className="flex items-center gap-3 mb-2">
-                <span className="material-symbols-outlined text-yellow-700" style={{ fontVariationSettings: "'FILL' 1" }}>lightbulb</span>
+                <SymbolIcon className="text-yellow-700" name="lightbulb" />
                 <h2 className="font-headline-md text-headline-md text-yellow-900">{t.consejo}</h2>
               </div>
               <p className="font-body-md text-yellow-800 leading-relaxed italic">
@@ -137,6 +152,16 @@ export default function PasoPage({ params }: { params: { pacienteId: string; pas
               </p>
             </article>
           )}
+
+          <article className="bg-white rounded-xl p-6 shadow-sm border border-outline-variant/30">
+            <div className="flex items-center gap-3 mb-2">
+              <SymbolIcon className="text-primary" name="verified_user" />
+              <h2 className="font-headline-md text-headline-md text-on-surface">{t.supervisionHumanaTitulo}</h2>
+            </div>
+            <p className="font-body-md text-on-surface-variant leading-relaxed">
+              {t.supervisionHumanaTexto}
+            </p>
+          </article>
         </div>
       </main>
 
@@ -144,9 +169,10 @@ export default function PasoPage({ params }: { params: { pacienteId: string; pas
         <button 
           onClick={() => router.push(`/ruta/${paciente.id}`)}
           className="w-full bg-primary-container text-on-primary text-body-lg font-bold py-4 rounded-xl flex justify-center items-center gap-2 active:scale-95 transition-transform"
+          type="button"
         >
           {t.volverRuta}
-          <span className="material-symbols-outlined">arrow_forward</span>
+          <SymbolIcon name="arrow_forward" />
         </button>
       </div>
     </div>

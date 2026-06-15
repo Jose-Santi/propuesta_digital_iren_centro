@@ -71,14 +71,14 @@ const config: Config = {
         "stack-sm": "8px"
       },
       fontFamily: {
-        "display-lg": ["Questrial", "Arial", "sans-serif"],
-        "headline-md": ["Questrial", "Arial", "sans-serif"],
-        "body-md": ["Questrial", "Arial", "sans-serif"],
-        "headline-lg": ["Questrial", "Arial", "sans-serif"],
-        "body-lg": ["Questrial", "Arial", "sans-serif"],
-        "label-lg": ["Questrial", "Arial", "sans-serif"],
-        "label-sm": ["Questrial", "Arial", "sans-serif"],
-        "headline-lg-mobile": ["Questrial", "Arial", "sans-serif"]
+        "display-lg": ["Segoe UI", "Arial", "sans-serif"],
+        "headline-md": ["Segoe UI", "Arial", "sans-serif"],
+        "body-md": ["Segoe UI", "Arial", "sans-serif"],
+        "headline-lg": ["Segoe UI", "Arial", "sans-serif"],
+        "body-lg": ["Segoe UI", "Arial", "sans-serif"],
+        "label-lg": ["Segoe UI", "Arial", "sans-serif"],
+        "label-sm": ["Segoe UI", "Arial", "sans-serif"],
+        "headline-lg-mobile": ["Segoe UI", "Arial", "sans-serif"]
       },
       fontSize: {
         "display-lg": ["32px", { lineHeight: "40px", letterSpacing: "0", fontWeight: "700" }],

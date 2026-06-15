@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Header } from '@/components/Header';
+import { SymbolIcon } from '@/components/SymbolIcon';
 import { useI18n } from '@/lib/i18n';
 
 const CREDENCIALES_DEMO = {
@@ -36,12 +37,21 @@ export default function LoginInstitucionalPage() {
         </section>
 
         <section className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-800">
-          <p className="font-bold">🔑 {t.credencialesDemo}</p>
+          <p className="flex items-center gap-2 font-bold">
+            <SymbolIcon className="text-[20px]" name="key" />
+            {t.credencialesDemo}
+          </p>
           <p className="mt-2 text-base">{t.usuarioDemo}: admin@iren.gob.pe</p>
           <p className="text-base">{t.contrasenaDemo}: iren2026</p>
         </section>
 
-        <section className="flex flex-col gap-3">
+        <form
+          className="flex flex-col gap-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            ingresar();
+          }}
+        >
           <label className="text-base font-semibold text-slate-700" htmlFor="usuario">
             {t.usuarioCorreo}
           </label>
@@ -72,8 +82,7 @@ export default function LoginInstitucionalPage() {
 
           <button
             className="mt-2 min-h-[44px] w-full rounded-lg bg-primary-container px-4 py-3 text-base font-bold text-white shadow-sm transition-colors hover:bg-primary active:scale-[0.98]"
-            onClick={ingresar}
-            type="button"
+            type="submit"
           >
             {t.ingresarTablero}
           </button>
@@ -83,7 +92,7 @@ export default function LoginInstitucionalPage() {
               {error}
             </p>
           ) : null}
-        </section>
+        </form>
 
         <button
           className="min-h-[44px] self-start text-sm font-medium text-primary transition-colors hover:text-secondary active:scale-[0.98]"

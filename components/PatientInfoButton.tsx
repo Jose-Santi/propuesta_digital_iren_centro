@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { SymbolIcon } from '@/components/SymbolIcon';
 import type { Paciente } from '@/data/pacientes';
 import { useI18n, useLang } from '@/lib/i18n';
 
@@ -39,7 +40,7 @@ export function PatientInfoButton({ paciente }: PatientInfoButtonProps) {
         onClick={() => setIsOpen((current) => !current)}
         type="button"
       >
-        <span className="material-symbols-outlined">account_circle</span>
+        <SymbolIcon name="account_circle" />
       </button>
 
       {isOpen && (
