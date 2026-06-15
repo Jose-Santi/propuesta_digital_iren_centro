@@ -12,3 +12,8 @@ export function useI18n(): Translations {
   const { lang } = useContext(LangContext);
   return lang === 'qu' ? qu : es;
 }
+
+export function useLang(): Lang {
+  const { lang } = useContext(LangContext);
+  return lang;
+}

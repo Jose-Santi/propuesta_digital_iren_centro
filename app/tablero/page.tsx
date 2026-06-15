@@ -2,9 +2,10 @@
 
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { LangToggle } from '@/components/LangToggle';
 import type { Paciente } from '@/data/pacientes';
-import { pacientes } from '@/data/pacientes';
-import { rutaClinica } from '@/data/ruta-clinica';
+import { getPacientes, getRutaClinica } from '@/lib/localized-data';
+import { useI18n, useLang, type Lang } from '@/lib/i18n';
 
 type EstadoTablero = 'en-tratamiento' | 'riesgo-demora' | 'en-proceso';
 type FiltroTablero = 'todos' | 'riesgo-demora' | 'en-tratamiento' | 'citas-hoy';
@@ -24,11 +25,19 @@ interface MetricCardProps {
   value: number;
 }
 
-const tiempoEnPaso: Record<string, string> = {
-  'ana-torres': '6 días',
-  'maria-quispe': '14 días',
-  'juana-radioterapia': '8 sesiones',
-  'lucia-cuidadora': '112 días acumulados',
+const tiempoEnPaso: Record<Lang, Record<string, string>> = {
+  es: {
+    'ana-torres': '6 días',
+    'maria-quispe': '14 días',
+    'juana-radioterapia': '8 sesiones',
+    'lucia-cuidadora': '112 días acumulados',
+  },
+  qu: {
+    'ana-torres': '6 p’unchay',
+    'maria-quispe': '14 p’unchay',
+    'juana-radioterapia': '8 sesion',
+    'lucia-cuidadora': '112 p’unchay huñusqa',
+  },
 };
 
 function calcularEstado(paciente: Paciente): EstadoTablero {
@@ -119,7 +128,11 @@ function MetricCard({ active, icon, label, onClick, tone, value }: MetricCardPro
 
 export default function TableroPage() {
   const router = useRouter();
+  const t = useI18n();
+  const lang = useLang();
   const [filtroActivo, setFiltroActivo] = useState<FiltroTablero>('todos');
+  const pacientes = useMemo(() => getPacientes(lang), [lang]);
+  const rutaClinica = useMemo(() => getRutaClinica(lang), [lang]);
 
   const pacientesTablero = useMemo<PacienteTablero[]>(
     () =>
@@ -128,7 +141,7 @@ export default function TableroPage() {
         paciente,
         tieneCitaHoy: tieneCitaHoy(paciente),
       })),
-    [],
+    [pacientes],
   );
 
   const conteos = useMemo(
@@ -149,10 +162,10 @@ export default function TableroPage() {
 
   const filtroActual =
     {
-      'citas-hoy': 'Citas hoy',
-      'en-tratamiento': 'Tratamiento activo',
-      'riesgo-demora': 'Riesgo de demora',
-      todos: 'Total pacientes',
+      'citas-hoy': t.citasHoy,
+      'en-tratamiento': t.tratamientoActivo,
+      'riesgo-demora': t.riesgoDemora,
+      todos: t.totalPacientes,
     }[filtroActivo];
 
   return (
@@ -164,10 +177,13 @@ export default function TableroPage() {
         </div>
         <div className="flex items-center gap-4">
           <div className="hidden md:flex gap-6 text-primary-fixed/80 font-label-lg mr-4">
-            <span className="cursor-pointer hover:text-white transition-colors" onClick={() => router.push('/')}>Route</span>
-            <span className="cursor-pointer hover:text-white transition-colors font-bold text-white">Dashboard</span>
-            <span className="cursor-pointer hover:text-white transition-colors">Care</span>
+            <span className="cursor-pointer hover:text-white transition-colors" onClick={() => router.push('/')}>{t.navRoute}</span>
+            <span className="cursor-pointer hover:text-white transition-colors font-bold text-white">{t.navDashboard}</span>
+            <span className="cursor-pointer hover:text-white transition-colors">{t.navCare}</span>
           </div>
+          <nav aria-label={t.idioma}>
+            <LangToggle />
+          </nav>
           <span className="material-symbols-outlined text-primary-fixed cursor-pointer" data-icon="account_circle">account_circle</span>
         </div>
       </header>
@@ -178,19 +194,19 @@ export default function TableroPage() {
           onClick={() => router.push('/login-institucional')}
           type="button"
         >
-          ← Volver al acceso institucional
+          ← {t.volverAccesoInstitucional}
         </button>
 
         <section className="mb-stack-lg">
-          <h1 className="font-display-lg text-display-lg text-primary mb-1">Tablero Institucional</h1>
-          <p className="font-body-md text-body-md text-on-surface-variant">Vista para médicos y personal administrativo</p>
+          <h1 className="font-display-lg text-display-lg text-primary mb-1">{t.tableroInstitucional}</h1>
+          <p className="font-body-md text-body-md text-on-surface-variant">{t.tableroDescripcion}</p>
         </section>
 
         <section className="grid grid-cols-2 gap-gutter mb-stack-lg lg:grid-cols-4">
           <MetricCard
             active={filtroActivo === 'todos'}
             icon="group"
-            label="Total pacientes"
+            label={t.totalPacientes}
             onClick={() => setFiltroActivo('todos')}
             tone="primary"
             value={conteos.todos}
@@ -198,7 +214,7 @@ export default function TableroPage() {
           <MetricCard
             active={filtroActivo === 'riesgo-demora'}
             icon="warning"
-            label="Riesgo de demora"
+            label={t.riesgoDemora}
             onClick={() => setFiltroActivo('riesgo-demora')}
             tone="error"
             value={conteos.riesgoDemora}
@@ -206,7 +222,7 @@ export default function TableroPage() {
           <MetricCard
             active={filtroActivo === 'en-tratamiento'}
             icon="favorite"
-            label="Tratamiento activo"
+            label={t.tratamientoActivo}
             onClick={() => setFiltroActivo('en-tratamiento')}
             tone="secondary"
             value={conteos.tratamientoActivo}
@@ -214,7 +230,7 @@ export default function TableroPage() {
           <MetricCard
             active={filtroActivo === 'citas-hoy'}
             icon="event"
-            label="Citas hoy"
+            label={t.citasHoy}
             onClick={() => setFiltroActivo('citas-hoy')}
             tone="tertiary"
             value={conteos.citasHoy}
@@ -223,7 +239,7 @@ export default function TableroPage() {
 
         <section className="flex flex-col gap-3 mb-stack-md sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-headline-md text-headline-md text-primary">Pacientes Prioritarios</h2>
+            <h2 className="font-headline-md text-headline-md text-primary">{t.pacientesPrioritarios}</h2>
             <p className="text-label-sm font-label-sm text-on-surface-variant">
               {filtroActual} ({pacientesFiltrados.length})
             </p>
@@ -235,7 +251,7 @@ export default function TableroPage() {
               type="button"
             >
               <span className="material-symbols-outlined text-[18px]">close</span>
-              Mostrar todos
+              {t.mostrarTodos}
             </button>
           )}
         </section>
@@ -244,19 +260,19 @@ export default function TableroPage() {
           {pacientesFiltrados.length === 0 ? (
             <div className="rounded-xl border border-dashed border-outline-variant/60 bg-white p-8 text-center shadow-[0px_4px_20px_rgba(2,62,115,0.06)] md:col-span-2">
               <span className="material-symbols-outlined mb-3 text-4xl text-outline">event_busy</span>
-              <p className="font-headline-md text-headline-md text-on-surface">Sin pacientes para este filtro</p>
+              <p className="font-headline-md text-headline-md text-on-surface">{t.sinPacientesFiltroTitulo}</p>
               <p className="mt-1 text-body-md font-body-md text-on-surface-variant">
-                Selecciona otro estado o vuelve al total de pacientes.
+                {t.sinPacientesFiltroTexto}
               </p>
             </div>
           ) : (
             pacientesFiltrados.map(({ paciente, estado, tieneCitaHoy }) => {
             const paso = rutaClinica.find((item) => item.id === paciente.pasoActualId);
-            const tiempo = tiempoEnPaso[paciente.id] ?? 'Sin dato';
+            const tiempo = tiempoEnPaso[lang][paciente.id] ?? t.sinDato;
 
             let badgeWrapper = 'bg-surface-container text-on-surface-variant';
             let badgeIcon = 'check_circle';
-            let badgeText = 'En proceso';
+            let badgeText = t.enProceso;
             let fill = false;
             let currentStepStyle = 'bg-surface-container rounded-lg p-3';
             let timeColor = 'text-on-surface-variant';
@@ -264,14 +280,14 @@ export default function TableroPage() {
             if (estado === 'riesgo-demora') {
               badgeWrapper = 'bg-error-container/40 text-error';
               badgeIcon = 'error';
-              badgeText = 'En riesgo';
+              badgeText = t.enRiesgo;
               fill = true;
               currentStepStyle = 'bg-secondary-container/10 border border-secondary/10 rounded-lg p-3 shadow-[0_0_15px_rgba(15,174,191,0.2)]';
               timeColor = 'text-error font-bold';
             } else if (estado === 'en-tratamiento') {
               badgeWrapper = 'bg-surface-container text-on-surface-variant';
               badgeIcon = 'pending';
-              badgeText = 'En tratamiento';
+              badgeText = t.enTratamiento;
             }
 
             return (
@@ -293,7 +309,7 @@ export default function TableroPage() {
                       </div>
                       <div>
                         <h3 className="font-headline-md text-headline-md text-on-surface">{paciente.nombre}</h3>
-                        <p className="text-label-sm font-label-sm text-on-surface-variant">{paciente.edad} años • {paciente.procedencia.split(',')[0]}</p>
+                        <p className="text-label-sm font-label-sm text-on-surface-variant">{paciente.edad} {t.anios} • {paciente.procedencia.split(',')[0]}</p>
                       </div>
                     </div>
                     <div className={`${badgeWrapper} px-3 py-1 rounded-full text-label-sm font-bold flex items-center gap-1`}>
@@ -304,22 +320,22 @@ export default function TableroPage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-stack-lg border-t border-outline-variant/10 pt-4">
                     <div>
-                      <p className="text-label-sm text-on-surface-variant font-label-sm uppercase mb-1">Paso actual</p>
+                      <p className="text-label-sm text-on-surface-variant font-label-sm uppercase mb-1">{t.pasoActualLabel}</p>
                       <div className={currentStepStyle}>
                         <p className={estado === 'riesgo-demora' ? 'text-secondary font-bold text-body-md' : 'text-on-surface font-bold text-body-md'}>
                           {paso?.titulo ?? paciente.pasoActualId}
                         </p>
-                        <p className="text-on-surface-variant text-label-sm mt-1">Tiempo en paso: <span className={timeColor}>{tiempo}</span></p>
+                        <p className="text-on-surface-variant text-label-sm mt-1">{t.tiempoEnPaso}: <span className={timeColor}>{tiempo}</span></p>
                       </div>
                     </div>
                     {paciente.proximaCita && (
                       <div className="flex flex-col justify-end">
-                        <p className="text-label-sm text-on-surface-variant font-label-sm uppercase mb-1">Próxima cita</p>
+                        <p className="text-label-sm text-on-surface-variant font-label-sm uppercase mb-1">{t.tableroProximaCita}</p>
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="text-on-surface font-semibold text-body-md">{paciente.proximaCita.fecha}</p>
                           {tieneCitaHoy && (
                             <span className="rounded-full bg-tertiary-fixed px-2 py-0.5 text-label-sm font-bold text-tertiary">
-                              Hoy
+                              {t.hoy}
                             </span>
                           )}
                         </div>
@@ -332,7 +348,7 @@ export default function TableroPage() {
                   onClick={() => router.push(`/ruta/${paciente.id}`)}
                   className={`min-h-[44px] w-full ${estado === 'riesgo-demora' ? 'bg-secondary hover:bg-secondary/90' : 'bg-primary hover:bg-primary/95'} text-white font-bold py-3 flex items-center justify-center gap-2 transition-all active:scale-[0.99]`}
                 >
-                  Ver ruta
+                  {t.verRuta}
                   <span className="material-symbols-outlined text-[20px]">open_in_new</span>
                 </button>
               </div>
@@ -345,19 +361,19 @@ export default function TableroPage() {
       <nav className="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-2 pb-safe bg-surface border-t border-outline-variant/10 shadow-[0px_-4px_20px_rgba(2,62,115,0.08)]">
         <div className="flex flex-col items-center justify-center text-on-surface-variant group cursor-pointer" onClick={() => router.push('/')}>
           <span className="material-symbols-outlined text-[24px]">route</span>
-          <span className="font-label-sm text-label-sm mt-1">Ruta</span>
+          <span className="font-label-sm text-label-sm mt-1">{t.navRuta}</span>
         </div>
         <div className="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 group cursor-pointer">
           <span className="material-symbols-outlined text-[24px]" style={{ fontVariationSettings: "'FILL' 1" }}>dashboard</span>
-          <span className="font-label-sm text-label-sm mt-1">Tablero</span>
+          <span className="font-label-sm text-label-sm mt-1">{t.navTablero}</span>
         </div>
         <div className="flex flex-col items-center justify-center text-on-surface-variant group cursor-pointer">
           <span className="material-symbols-outlined text-[24px]">medical_services</span>
-          <span className="font-label-sm text-label-sm mt-1">Cuidado</span>
+          <span className="font-label-sm text-label-sm mt-1">{t.navCuidado}</span>
         </div>
         <div className="flex flex-col items-center justify-center text-on-surface-variant group cursor-pointer">
           <span className="material-symbols-outlined text-[24px]">person</span>
-          <span className="font-label-sm text-label-sm mt-1">Perfil</span>
+          <span className="font-label-sm text-label-sm mt-1">{t.navPerfil}</span>
         </div>
       </nav>
     </div>

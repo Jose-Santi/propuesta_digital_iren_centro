@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Header } from '@/components/Header';
+import { useI18n } from '@/lib/i18n';
 
 const CREDENCIALES_DEMO = {
   usuario: 'admin@iren.gob.pe',
@@ -14,13 +15,14 @@ export default function LoginInstitucionalPage() {
   const [contrasena, setContrasena] = useState('');
   const [error, setError] = useState('');
   const router = useRouter();
+  const t = useI18n();
 
   function ingresar() {
     if (usuario === CREDENCIALES_DEMO.usuario && contrasena === CREDENCIALES_DEMO.contrasena) {
       router.push('/tablero');
       return;
     }
-    setError('Credenciales incorrectas. Usa las credenciales de prueba indicadas arriba.');
+    setError(t.credencialesError);
   }
 
   return (
@@ -29,19 +31,19 @@ export default function LoginInstitucionalPage() {
 
       <main className="mx-auto flex max-w-sm flex-col gap-5 px-4 py-8">
         <section>
-          <h1 className="text-3xl font-bold text-primary">Acceso institucional</h1>
-          <p className="mt-2 text-base text-slate-600">Solo para personal del IREN Centro</p>
+          <h1 className="text-3xl font-bold text-primary">{t.loginInstitucionalTitulo}</h1>
+          <p className="mt-2 text-base text-slate-600">{t.loginInstitucionalSubtitulo}</p>
         </section>
 
         <section className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-800">
-          <p className="font-bold">🔑 Credenciales de prueba (demo)</p>
-          <p className="mt-2 text-base">Usuario: admin@iren.gob.pe</p>
-          <p className="text-base">Contraseña: iren2026</p>
+          <p className="font-bold">🔑 {t.credencialesDemo}</p>
+          <p className="mt-2 text-base">{t.usuarioDemo}: admin@iren.gob.pe</p>
+          <p className="text-base">{t.contrasenaDemo}: iren2026</p>
         </section>
 
         <section className="flex flex-col gap-3">
           <label className="text-base font-semibold text-slate-700" htmlFor="usuario">
-            Usuario / correo
+            {t.usuarioCorreo}
           </label>
           <input
             className="min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-base outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20"
@@ -55,7 +57,7 @@ export default function LoginInstitucionalPage() {
           />
 
           <label className="text-base font-semibold text-slate-700" htmlFor="contrasena">
-            Contraseña
+            {t.contrasena}
           </label>
           <input
             className="min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2 text-base outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20"
@@ -73,7 +75,7 @@ export default function LoginInstitucionalPage() {
             onClick={ingresar}
             type="button"
           >
-            Ingresar al tablero
+            {t.ingresarTablero}
           </button>
 
           {error ? (
@@ -88,7 +90,7 @@ export default function LoginInstitucionalPage() {
           onClick={() => router.push('/')}
           type="button"
         >
-          ← Volver al inicio
+          ← {t.volverInicio}
         </button>
       </main>
     </div>

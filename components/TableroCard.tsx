@@ -34,7 +34,7 @@ export function TableroCard({ paciente, pasoNombre, estado, tiempoEnPaso }: Tabl
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h2 className="text-lg font-bold text-brand-azul">{paciente.nombre}</h2>
-              <p className="text-sm text-slate-500">{paciente.edad} años · {paciente.procedencia}</p>
+              <p className="text-sm text-slate-500">{paciente.edad} {t.anios} · {paciente.procedencia}</p>
             </div>
             <span className={`rounded-full px-2 py-1 text-sm font-medium ${badge}`}>{estadoTexto}</span>
           </div>

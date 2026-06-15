@@ -3,6 +3,7 @@
 import { ArrowRight, UserCircle2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import type { Paciente } from '@/data/pacientes';
+import { useI18n } from '@/lib/i18n';
 
 interface PacienteCardProps {
   paciente: Paciente;
@@ -11,6 +12,7 @@ interface PacienteCardProps {
 
 export function PacienteCard({ paciente, pasoNombre }: PacienteCardProps) {
   const router = useRouter();
+  const t = useI18n();
 
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -19,7 +21,7 @@ export function PacienteCard({ paciente, pasoNombre }: PacienteCardProps) {
         <div className="min-w-0">
           <h2 className="text-lg font-bold text-brand-azul">{paciente.nombre}</h2>
           <p className="text-sm text-slate-500">
-            {paciente.edad} años · {paciente.procedencia}
+            {paciente.edad} {t.anios} · {paciente.procedencia}
           </p>
         </div>
       </div>
@@ -32,7 +34,7 @@ export function PacienteCard({ paciente, pasoNombre }: PacienteCardProps) {
         onClick={() => router.push(`/ruta/${paciente.id}`)}
         type="button"
       >
-        Entrar
+        {t.verRuta}
         <ArrowRight aria-hidden="true" className="h-5 w-5" />
       </button>
     </article>

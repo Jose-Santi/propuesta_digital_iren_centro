@@ -3,14 +3,16 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Header } from '@/components/Header';
-import { pacientes } from '@/data/pacientes';
-import { useI18n } from '@/lib/i18n';
+import { getPacientes } from '@/lib/localized-data';
+import { useI18n, useLang } from '@/lib/i18n';
 
 export default function HomePage() {
   const [dni, setDni] = useState('');
   const [error, setError] = useState('');
   const router = useRouter();
   const t = useI18n();
+  const lang = useLang();
+  const pacientes = getPacientes(lang);
 
   function irARutaPorDni(valorDni: string) {
     const paciente = pacientes.find((item) => item.dni === valorDni.trim());
@@ -18,7 +20,7 @@ export default function HomePage() {
       router.push(`/ruta/${paciente.id}`);
       return;
     }
-    setError('DNI no encontrado. Verifica el número.');
+    setError(t.loginError);
   }
 
   function seleccionarPaciente(dniPaciente: string, pacienteId: string) {
@@ -60,7 +62,7 @@ export default function HomePage() {
                   type="button"
                 >
                   <span className="flex flex-col">
-                    <span className="font-label-sm text-label-sm uppercase tracking-wider text-outline">DNI: {paciente.dni}</span>
+                    <span className="font-label-sm text-label-sm uppercase text-outline">DNI: {paciente.dni}</span>
                     <span className="font-body-md text-body-md font-semibold text-primary">{paciente.nombre}</span>
                   </span>
                   <span className="material-symbols-outlined text-outline-variant transition-opacity group-hover:opacity-100">arrow_forward_ios</span>
